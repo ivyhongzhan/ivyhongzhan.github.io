@@ -1,2 +1,680 @@
-<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Interactive Demo · Hong Zhan</title><main><h1>How LLM Labels Change Comparisons of Trust Discourse Across Reddit Communities</h1><p><a href="https://github.com/ivyhongzhan/llm-labels-trust-reddit">Research repository</a></p></main></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Audit Demo — AI Trust Discourse on Reddit | Hong Zhan</title>
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --ink: #1c1e21;
+      --muted: #5a6069;
+      --border: #e2e4e8;
+      --accent: #1d4e89;
+      --accent-soft: #eef4fb;
+      --pos: #1b6ca8;
+      --neg: #b8422b;
+      --neutral: #6b7280;
+      --warn-bg: #fdf6ec;
+      --warn-border: #e7c896;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 20px 22px;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .kicker {
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      line-height: 1.25;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin: 0 0 14px;
+      max-width: 780px;
+    }
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13.5px;
+    }
+    .links-row a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    .links-row a:hover { border-bottom-color: var(--accent); }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 22px 0 18px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .stat-num {
+      font-family: var(--font-mono);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      margin: 10px 0 20px;
+    }
+    .tab-btn {
+      background: none;
+      border: 1px solid transparent;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font-size: 14px;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      margin: 0 0 8px;
+    }
+    .card p.note {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 16px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 13.5px;
+    }
+    .controls label { font-weight: 600; margin-right: 4px; }
+    .controls select, .controls button.seg {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      padding: 5px 10px;
+      border: 1px solid #cbd2d9;
+      border-radius: 4px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .seg-group { display: inline-flex; gap: 4px; }
+    .controls button.seg { cursor: pointer; }
+    .controls button.seg.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-weight: 600;
+      color: var(--muted);
+      background: #f7f8fa;
+      font-size: 12.5px;
+    }
+    td.num, th.num {
+      text-align: right;
+      font-family: var(--font-mono);
+    }
+    .bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bar-track {
+      flex: 1;
+      height: 10px;
+      background: #eceff3;
+      border-radius: 2px;
+      overflow: hidden;
+      min-width: 80px;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--neg);
+    }
+    .bar-fill.pos { background: var(--pos); }
+
+    .div-row {
+      display: grid;
+      grid-template-columns: 210px 1fr 90px;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid #f0f1f4;
+      font-size: 13px;
+    }
+    .div-label { font-family: var(--font-mono); font-size: 12px; color: var(--ink); }
+    .div-axis {
+      position: relative;
+      height: 18px;
+      background: #f5f6f8;
+      border-radius: 2px;
+    }
+    .div-zero {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: #9aa2ad;
+    }
+    .div-bar {
+      position: absolute;
+      top: 3px;
+      height: 12px;
+      border-radius: 2px;
+    }
+    .div-val {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+    }
+    .pill-pos { background: #e6f1fa; color: var(--pos); }
+    .pill-neg { background: #fbece8; color: var(--neg); }
+
+    .callout {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 5px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin-top: 12px;
+    }
+    ol.steps {
+      padding-left: 20px;
+      margin: 0;
+    }
+    ol.steps li {
+      margin-bottom: 10px;
+    }
+    footer {
+      max-width: 980px;
+      margin: 24px auto 40px;
+      padding: 0 20px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    @media (max-width: 640px) {
+      .div-row { grid-template-columns: 140px 1fr 70px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="kicker">Interactive Audit Companion · Hong Zhan (2026)</div>
+      <h1>Auditing LLM-Based Measures of AI Trust Across Reddit Communities</h1>
+      <p class="subtitle">
+        Interactive explorer for the verified outputs of two companion studies on the public Reddit generative-AI trust archive
+        (230,567 valid posts across 39 subreddits; seven OpenAI configurations; 2,633 matched human validation records; and a prespecified five-subreddit re-analysis of 8,519 records).
+      </p>
+      <div class="links-row">
+        <a href="https://github.com/ivyhongzhan/llm-labels-trust-reddit/blob/main/paper.pdf" target="_blank">CSCW Paper (PDF)</a>
+        <a href="https://github.com/ivyhongzhan/llm-labels-trust-reddit" target="_blank">CSCW Code</a>
+        <a href="https://doi.org/10.5281/zenodo.24649333" target="_blank">CSCW Zenodo</a>
+        <a href="https://github.com/ivyhongzhan/genai-trust-reddit-analysis/blob/main/paper.pdf" target="_blank">JCSS Paper (PDF)</a>
+        <a href="https://github.com/ivyhongzhan/genai-trust-reddit-analysis" target="_blank">JCSS Code</a>
+        <a href="https://doi.org/10.5281/zenodo.23653961" target="_blank">JCSS Zenodo</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 0 20px;">
+    <div class="summary-strip">
+      <div class="stat-card">
+        <div class="stat-num">28 / 29</div>
+        <div class="stat-label">Eligible subreddits where Competence ranks #1 across all 7 LLM fields</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">42.8%</div>
+        <div class="stat-label">Of 3,766 pairwise community comparisons that reverse sign (FULL; 41.5% STRICT)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">8.7% / 41.6%</div>
+        <div class="stat-label">Stage 1 human disagreement: non-Neither excluded vs. Neither admitted</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">+4.7 → +16.4 pp</div>
+        <div class="stat-label">Trust-minus-Distrust gap: record-weighted vs. equal community weighting</div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="reversals">1. Community Reversals (CSCW)</button>
+      <button class="tab-btn" data-tab="human">2. Human Validation Gate (CSCW)</button>
+      <button class="tab-btn" data-tab="aggregation">3. Weighting &amp; Pooled Reversals (CSCW + JCSS)</button>
+      <button class="tab-btn" data-tab="procedure">4. Six-Step Audit Procedure</button>
+    </div>
+
+    <!-- TAB 1 -->
+    <section id="tab-reversals" class="panel active">
+      <div class="card">
+        <h2>Named-Pair Reversal Explorer Across All 7 OpenAI Configurations</h2>
+        <p class="note">
+          Holding the exact same Reddit posts fixed, switching the archived Stage 2 OpenAI output field flips which community has the higher label share.
+          Select a named case from Supplementary Table S17 and toggle between FULL and STRICT parsing.
+        </p>
+        <div class="controls">
+          <div>
+            <label for="caseSelect">Pair &amp; Dimension:</label>
+            <select id="caseSelect"></select>
+          </div>
+          <div class="seg-group">
+            <button class="seg active" data-sample="FULL">FULL</button>
+            <button class="seg" data-sample="STRICT">STRICT</button>
+          </div>
+        </div>
+        <div id="caseChart"></div>
+        <div id="caseSummary" class="callout"></div>
+      </div>
+
+      <div class="card">
+        <h2>Pairwise Reversal Rates Across All 13 Dimensions (Table S7)</h2>
+        <p class="note">
+          Each row summarizes common-eligible community pairs. Column B counts pairs with a positive difference in at least one field and a negative difference in at least one other field.
+        </p>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th class="num">Subreddits (k)</th>
+                <th class="num">Pairs</th>
+                <th class="num">Reversed (B)</th>
+                <th style="min-width:150px;">Reversal Rate</th>
+                <th class="num">Median Spearman ρ</th>
+              </tr>
+            </thead>
+            <tbody id="s7Body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="tab-human" class="panel">
+      <div class="card">
+        <h2>Stage 1 LLM Classification vs. Matched Human Validation (N = 2,633)</h2>
+        <p class="note">
+          Cross-tabulation from Supplementary Table S10 linking released Stage 1 classifications with matched human annotations by record ID.
+          Downstream Stage 2 models only see records that pass Stage 1 (non-Neither).
+        </p>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Human Label</th>
+                <th class="num">LLM: Trust</th>
+                <th class="num">LLM: Distrust</th>
+                <th class="num">LLM: Both</th>
+                <th class="num">LLM: Neither</th>
+                <th class="num">Row Total</th>
+              </tr>
+            </thead>
+            <tbody id="s10Body"></tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong>Two-sided gating error:</strong> Among 1,921 human-labeled Trust/Distrust/Both records, Stage 1 labeled <strong>167 (8.7%)</strong> as Neither, excluding them before Stage 2 begins (146/1,817 at a three-vote threshold). Conversely, among 385 human-labeled Neither records, Stage 1 admitted <strong>160 (41.6%)</strong> into Stage 2.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section id="tab-aggregation" class="panel">
+      <div class="card">
+        <h2>Prespecified Five Technical Subreddits: Pooled vs. Stratified Shares (JCSS, N = 8,519)</h2>
+        <p class="note">
+          When pooled across the five technical communities, Neither (41.7%) and Trust (40.0%) nearly tie (margin −1.7 pp; Cramér's V = 0.073).
+          Stratifying by community shows Trust leads in two subreddits and trails by 12.2 to 22.5 percentage points in three.
+        </p>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Community</th>
+                <th class="num">N</th>
+                <th class="num">Trust</th>
+                <th class="num">Neither</th>
+                <th class="num">Distrust</th>
+                <th class="num">Both</th>
+                <th class="num">Trust − Neither</th>
+                <th>Leading Label</th>
+              </tr>
+            </thead>
+            <tbody id="jcssBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>39-Community Weighting Effect (CSCW, N = 230,567)</h2>
+        <p class="note">
+          Because high-volume subreddits dominate record-level pools, weighting communities equally shifts the Trust-minus-Distrust gap from +4.67 pp to +16.38 pp.
+          Toggle sorting to inspect volume vs. Trust-minus-Distrust gap across the 39 in-scope communities (Table S2).
+        </p>
+        <div class="controls">
+          <label>Sort 39 communities by:</label>
+          <div class="seg-group">
+            <button class="seg active" data-sort="n">Post Volume (N)</button>
+            <button class="seg" data-sort="gap">Trust − Distrust (pp)</button>
+          </div>
+        </div>
+        <div style="max-height: 360px; overflow-y: auto; border: 1px solid var(--border); border-radius: 4px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Subreddit</th>
+                <th class="num">Valid N</th>
+                <th class="num">Trust %</th>
+                <th class="num">Distrust %</th>
+                <th class="num">Trust − Distrust</th>
+              </tr>
+            </thead>
+            <tbody id="s2Body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4 -->
+    <section id="tab-procedure" class="panel">
+      <div class="card">
+        <h2>Six-Step Audit Procedure for LLM-Assisted Content Analysis</h2>
+        <p class="note">
+          Summarized from Table 4 of <em>How LLM Labels Change Comparisons of Trust Discourse Across Reddit Communities</em>.
+          Intended for researchers reusing staged LLM annotation archives prior to substantive interpretation.
+        </p>
+        <ol class="steps">
+          <li><strong>Scope verification:</strong> State exact archive boundaries, included communities, and conditional denominators so label shares are not read as population attitudes.</li>
+          <li><strong>Cross-stage ID alignment:</strong> Link Stage 1 classifications, Stage 2 multi-model outputs, and matched human validation records by ID to quantify upstream exclusions and admissions.</li>
+          <li><strong>Parsing-state diagnostics:</strong> Compare FULL vs. STRICT parsing retention and check whether filtering malformed outputs changes substantive comparisons.</li>
+          <li><strong>Dual-estimand weighting:</strong> Report both record-weighted and equally weighted community estimands whenever a few communities dominate post volume.</li>
+          <li><strong>Directional and bidirectional reversal testing:</strong> Test pairwise community comparisons across all available model/prompt configurations (and non-nano subsets) for sign flips and ≥5 pp opposing swings.</li>
+          <li><strong>Stability reporting:</strong> Separate stable within-community leaders from configuration-sensitive between-community rankings; report the cross-field range whenever a comparison changes sign.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Data loaded directly from verified supplementary CSVs in <code>llm-labels-trust-reddit</code> and <code>genai-trust-reddit-analysis</code>.
+    Source dataset: Pessianzadeh et al. (2026), Zenodo DOI 10.5281/zenodo.20331918.
+  </footer>
+
+  <script>
+    let DATA = null;
+    let currentSample = "FULL";
+    let currentSort = "n";
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // FULL / STRICT toggle
+    document.querySelectorAll("button.seg[data-sample]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("button.seg[data-sample]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentSample = btn.dataset.sample;
+        renderCase();
+        renderS7();
+      });
+    });
+
+    // Sort toggle for S2
+    document.querySelectorAll("button.seg[data-sort]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("button.seg[data-sort]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentSort = btn.dataset.sort;
+        renderS2();
+      });
+    });
+
+    function caseKey(r) {
+      return `${r.dimension}|${r.comm_a}|${r.comm_b}`;
+    }
+
+    function renderCase() {
+      const sel = document.getElementById("caseSelect").value;
+      const rows = DATA.s17_cases.filter(r => r.sample === currentSample && caseKey(r) === sel);
+      const container = document.getElementById("caseChart");
+      if (!rows.length) { container.innerHTML = "<p>No records for this selection.</p>"; return; }
+      const maxAbs = Math.max(20, ...rows.map(r => Math.abs(parseFloat(r.diff_pp))));
+      const commA = "r/" + rows[0].comm_a;
+      const commB = "r/" + rows[0].comm_b;
+
+      let html = `<div style="font-size:12.5px;color:#5a6069;margin-bottom:8px;">Difference (${commA} − ${commB}, percentage points) across all 7 archived OpenAI fields:</div>`;
+      rows.forEach(r => {
+        const v = parseFloat(r.diff_pp);
+        const pct = (Math.abs(v) / maxAbs) * 48;
+        const left = v >= 0 ? 50 : 50 - pct;
+        const color = v >= 0 ? "var(--pos)" : "var(--neg)";
+        const sign = v >= 0 ? "+" : "";
+        html += `
+          <div class="div-row">
+            <div class="div-label">${r.field.replace("Output_", "")}</div>
+            <div class="div-axis">
+              <div class="div-zero"></div>
+              <div class="div-bar" style="left:${left}%;width:${pct}%;background:${color};"></div>
+            </div>
+            <div class="div-val" style="color:${color};font-weight:600;">${sign}${v.toFixed(1)} pp</div>
+          </div>`;
+      });
+      container.innerHTML = html;
+
+      const vals = rows.map(r => parseFloat(r.diff_pp));
+      const minV = Math.min(...vals), maxV = Math.max(...vals);
+      document.getElementById("caseSummary").innerHTML =
+        `<strong>${rows[0].dimension} (${commA} vs. ${commB}, ${currentSample}):</strong> ` +
+        `Holding the same ${Number(rows[0].m_a).toLocaleString()} ${commA} records and ${Number(rows[0].m_b).toLocaleString()} ${commB} records fixed, ` +
+        `the estimated difference ranges from <strong>${minV >= 0 ? "+" : ""}${minV.toFixed(1)} pp</strong> to <strong>${maxV >= 0 ? "+" : ""}${maxV.toFixed(1)} pp</strong> across the seven fields.`;
+    }
+
+    function renderS7() {
+      const rows = DATA.s7_pairs.filter(r => r.sample === currentSample);
+      const tbody = document.getElementById("s7Body");
+      tbody.innerHTML = rows.map(r => {
+        const pairs = Number(r.n_pairs);
+        const rev = Number(r.B);
+        const rate = pairs ? (rev / pairs) * 100 : 0;
+        return `
+          <tr>
+            <td><strong>${r.dimension}</strong></td>
+            <td class="num">${r.k}</td>
+            <td class="num">${pairs}</td>
+            <td class="num">${rev}</td>
+            <td>
+              <div class="bar-wrap">
+                <div class="bar-track"><div class="bar-fill" style="width:${rate.toFixed(1)}%"></div></div>
+                <span style="font-family:var(--font-mono);font-size:12.5px;width:44px;text-align:right;">${rate.toFixed(1)}%</span>
+              </div>
+            </td>
+            <td class="num">${Number(r.spearman_median).toFixed(3)}</td>
+          </tr>`;
+      }).join("");
+    }
+
+    function renderS10() {
+      const tbody = document.getElementById("s10Body");
+      tbody.innerHTML = DATA.s10_crosstab.map(r => {
+        const t = Number(r.Trust), d = Number(r.Distrust), b = Number(r.Both), n = Number(r.Neither);
+        const tot = t + d + b + n + Number(r.missing || 0);
+        return `
+          <tr>
+            <td><strong>${r.human}</strong></td>
+            <td class="num">${t.toLocaleString()}</td>
+            <td class="num">${d.toLocaleString()}</td>
+            <td class="num">${b.toLocaleString()}</td>
+            <td class="num">${n.toLocaleString()}</td>
+            <td class="num"><strong>${tot.toLocaleString()}</strong></td>
+          </tr>`;
+      }).join("");
+    }
+
+    function renderJCSS() {
+      const tbody = document.getElementById("jcssBody");
+      tbody.innerHTML = DATA.jcss_5.map((r, idx) => {
+        const cls = r.margin_pp >= 0 ? "pill-pos" : "pill-neg";
+        const sign = r.margin_pp >= 0 ? "+" : "";
+        const style = idx === 0 ? "background:#f7f8fa;font-weight:600;" : "";
+        return `
+          <tr style="${style}">
+            <td>${r.community}</td>
+            <td class="num">${r.n.toLocaleString()}</td>
+            <td class="num">${r.trust_pct.toFixed(1)}%</td>
+            <td class="num">${r.neither_pct.toFixed(1)}%</td>
+            <td class="num">${r.distrust_pct.toFixed(1)}%</td>
+            <td class="num">${r.both_pct.toFixed(1)}%</td>
+            <td class="num"><span class="pill ${cls}">${sign}${r.margin_pp.toFixed(1)} pp</span></td>
+            <td>${r.leader}</td>
+          </tr>`;
+      }).join("");
+    }
+
+    function renderS2() {
+      const rows = DATA.s2_communities
+        .filter(r => r.in_core === "True")
+        .map(r => {
+          const valid = Number(r.valid);
+          const tPct = (Number(r.Trust) / valid) * 100;
+          const dPct = (Number(r.Distrust) / valid) * 100;
+          return {
+            sub: r.community,
+            valid,
+            tPct,
+            dPct,
+            gap: parseFloat(r.gap_pp)
+          };
+        });
+      rows.sort((a, b) => currentSort === "n" ? b.valid - a.valid : b.gap - a.gap);
+      document.getElementById("s2Body").innerHTML = rows.map(r => {
+        const cls = r.gap >= 0 ? "pill-pos" : "pill-neg";
+        const sign = r.gap >= 0 ? "+" : "";
+        return `
+          <tr>
+            <td>r/${r.sub}</td>
+            <td class="num">${r.valid.toLocaleString()}</td>
+            <td class="num">${r.tPct.toFixed(1)}%</td>
+            <td class="num">${r.dPct.toFixed(1)}%</td>
+            <td class="num"><span class="pill ${cls}">${sign}${r.gap.toFixed(1)} pp</span></td>
+          </tr>`;
+      }).join("");
+    }
+
+    fetch("audit_data.json")
+      .then(r => r.json())
+      .then(d => {
+        DATA = d;
+        const seen = new Set();
+        const select = document.getElementById("caseSelect");
+        d.s17_cases.filter(r => r.sample === "FULL").forEach(r => {
+          const k = caseKey(r);
+          if (!seen.has(k)) {
+            seen.add(k);
+            const opt = document.createElement("option");
+            opt.value = k;
+            opt.textContent = `${r.dimension}: r/${r.comm_a} vs. r/${r.comm_b}`;
+            select.appendChild(opt);
+          }
+        });
+        select.addEventListener("change", renderCase);
+        renderCase();
+        renderS7();
+        renderS10();
+        renderJCSS();
+        renderS2();
+      });
+  </script>
+</body>
+</html>
