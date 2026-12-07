@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const { chromium } = require("playwright");
 
-const base = "https://ivyhongzhan.github.io/Ivyhongzhan";
+const base = "https://ivyhongzhan.github.io";
 const demoUrl = base + "/assets/recruitment-demo.html";
 const resultsDir = "public-site-e2e-results";
 fs.mkdirSync(resultsDir, { recursive: true });
@@ -14,7 +14,7 @@ async function go(page, url, label) {
   const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 50000 });
   assert.ok(response, label + ": no HTTP response");
   assert.equal(response.status(), 200, label + ": expected HTTP 200, got " + response.status());
-  if (new URL(url).pathname !== "/Ivyhongzhan/") assert.notEqual(new URL(page.url()).pathname, "/Ivyhongzhan/", label + ": unexpectedly redirected to homepage");
+  if (new URL(url).pathname !== "/") assert.notEqual(new URL(page.url()).pathname, "/", label + ": unexpectedly redirected to homepage");
   await page.waitForTimeout(3500); // The site's previous 404 template redirected after 3 seconds.
   assert.equal(new URL(page.url()).pathname, new URL(url).pathname, label + ": URL changed after 3.5 sec");
   passed(label + " reachable (HTTP 200, no delayed redirect)");
@@ -168,7 +168,7 @@ async function go(page, url, label) {
     for (const route of ["/research/genai-trust/", "/research/masters/", "/research/recruitment-system/", "/research/ai-trust-verification/"]) {
       await dropdown.locator("summary").click();
       await dropdown.locator('a[href$="' + route + '"]').click();
-      assert.equal(new URL(desktopHome.url()).pathname, "/Ivyhongzhan" + route, "Project link must navigate to its own page");
+      assert.equal(new URL(desktopHome.url()).pathname, route, "Project link must navigate to its own page");
       await go(desktopHome, base + "/", "Return from " + route);
     }
     passed("All three project navigation links open distinct detail pages");
