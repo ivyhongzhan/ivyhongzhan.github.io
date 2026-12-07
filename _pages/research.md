@@ -2,43 +2,44 @@
 layout: page
 title: Research
 permalink: /research/
-nav: true
-nav_order: 2
-description: Research on trust in generative AI across technical online communities.
+nav: false
+description: Research in human–computer interaction, information science, and computational social science.
 ---
 
-## Beyond the Aggregate: AI trust across Reddit communities
+## How LLM Labels Change Comparisons of Trust Discourse Across Reddit Communities
 
-**Sole-author research · 2026 · Under review at PACM HCI (CSCW)**
+**Sole-author manuscript · Under review at PACM HCI (CSCW), 2026**
 
-I analyzed released AI-trust classifications from five technical Reddit communities, comparing pooled results with community and half-year distributions. The analysis keeps **8,519 eligible classification records** separate from **4,964 dimension records**.
+Audits a public two-stage archive of **230,567 Reddit posts** across **39 subreddits** and seven OpenAI annotation configurations. While within-community dimension leaders (*Competence* ranking first in 28 of 29 eligible subreddits) remain invariant across configurations, **42.8% of 3,766 pairwise between-community comparisons** reverse direction across output fields (28.6% across five non-nano fields), alongside two-sided Stage 1 gating disagreement against **2,633 human-coded validation records**.
 
-_Neither_ is the most frequent pooled label (**41.7%**), while _Trust_ leads in ChatGPTCoding (**43.1%**) and programming (**46.2%**). These are descriptions of released discourse, rather than measures of individual attitudes.
+[Paper (PDF)]({{ '/assets/pdf/llm-labels-trust-reddit.pdf' | relative_url }}) · [Interactive Audit Demo]({{ '/research/llm-labels-trust-reddit/demo/' | relative_url }}) · [Code](https://github.com/ivyhongzhan/llm-labels-trust-reddit) · [Supplement (Zenodo)](https://doi.org/10.5281/zenodo.24649333)
 
-[Read the study and findings]({{ '/research/genai-trust/' | relative_url }}) · [Code and results](https://github.com/ivyhongzhan/genai-trust-reddit-analysis) · [Preprint](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7671698)
+---
 
-## Making University Policies Actionable Through Collaborative Articulation Work
+## Making University Policies Actionable Through Collaborative Articulation Work Among Chinese International Students
 
-**Sole-author research · 2026 · Under review at PACM HCI (CSCW)**
+**Sole-author manuscript · Under review at PACM HCI (CSCW), 2026**
 
-Based on **15 semi-structured interviews** with Chinese students at a UK university (2023), I coded the transcripts in NVivo, analyzed social-media posts as contextual background, and constructed an episode matrix of **55 first-hand information episodes** and **13 secondhand cautionary accounts**. Using situational relevance, cognitive authority, and articulation work, the study separates credibility, personal applicability, and actionability across multi-platform repair and interpersonal help-seeking.
+Based on **15 ethics-approved Mandarin interviews** at a UK university, I coded transcripts thematically in NVivo and constructed an episode matrix of **55 first-hand information episodes** and **13 cautionary accounts** with member checking across all 15 participants. Drawing on cognitive authority, situational relevance, and articulation work, the study separates source credibility, personal applicability, and actionability across Chinese-language platforms, institutional documents, and peer networks.
 
-[Read the study and findings]({{ '/research/masters/' | relative_url }}) · [Replication package (S1–S5 matrices)](https://github.com/ivyhongzhan/university-policy-articulation-work) · [Python validation toolkit](https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit)
+[Project page]({{ '/research/masters/' | relative_url }}) · [Materials (`university-policy-articulation-work`)](https://github.com/ivyhongzhan/university-policy-articulation-work) · [Analysis Toolkit (`msc-qualitative-analysis-toolkit`)](https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit)
 
-## Recruitment Management System
+---
 
-**BEng Thesis Project (2021); software reconstruction (2026)**
+## AI Trust & Verification Workspace
 
-For my 2021 capstone, I translated recruitment workflows into a Spring Boot/MySQL system for job posting, application tracking, and candidate management. I conducted **think-aloud usability testing with 8 participants** and used the findings to revise the interface.
+**Independent Research · Prototype & Experimental Study Protocol, 2026**
 
-In 2026, I reconstructed the system in Java and Spring Boot with MySQL persistence, six-stage application tracking, transition rules, and change history. The separate browser demo uses fictional records and saves changes locally. No new participant study has been conducted for the reconstruction.
+A React and TypeScript workspace motivated by the Reddit audit findings for reviewing AI-generated claims one at a time, tracking source limitations, and recording reasons to trust and distrust separately before acting, paired with a randomized study protocol comparing structured evidence review against free-form note-taking (participant data collection not yet started).
 
-[Read the systems case study]({{ '/research/recruitment-system/' | relative_url }}) · [Source and tests](https://github.com/ivyhongzhan/recruitment-management-system) · [Try the demo]({{ '/assets/recruitment-demo.html' | relative_url }})
+[Case Study]({{ '/research/ai-trust-verification/' | relative_url }}) · [Live Demo](https://ivyhongzhan.github.io/ai-trust-verification/) · [Code](https://github.com/ivyhongzhan/ai-trust-verification)
 
-## 04. AI Trust & Verification
+---
 
-**HCI research prototype · 2026 · Interactive demo**
+## Screening Transparency and Human Review in Recruitment Systems
 
-An interactive, human-led claim–evidence review workspace for documenting sources, judgments and intended use when evaluating AI-generated answers. Built with React and TypeScript and demonstrated with synthetic scenarios. This is a **working prototype, not a completed user study or validated trust intervention**.
+**Undergraduate Research Assistant · Wuchang University of Technology, 2020–2021 (Rebuilt 2026)**
 
-**[Explore the research prototype]({{ '/research/ai-trust-verification/' | relative_url }})** · [Try the interactive demo](https://ivyhongzhan.github.io/ai-trust-verification/) · [View source code](https://github.com/ivyhongzhan/ai-trust-verification)
+Designed a candidate-review interface with explicit screening criteria and missing-field indicators, evaluated in think-aloud usability sessions (*N* = 8) to examine how structured cues help reviewers catch missing information and rule-matching errors, and implemented the six-stage workflow in Spring Boot and MySQL with automated integration tests.
+
+[Case Study]({{ '/research/recruitment-system/' | relative_url }}) · [Live Demo]({{ '/assets/recruitment-demo.html' | relative_url }}) · [Code](https://github.com/ivyhongzhan/recruitment-management-system)

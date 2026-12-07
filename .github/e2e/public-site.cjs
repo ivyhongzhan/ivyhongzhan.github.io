@@ -85,10 +85,10 @@ async function go(page, url, label) {
 
     // Confirm homepage and project detail links serve real HTML without 404 template redirect.
     for (const [path, label, expected] of [
-      ["/", "Research homepage", "Selected Work"],
-      ["/research/", "Research overview", "Beyond the Aggregate"],
+      ["/", "Research homepage", "How LLM Labels Change Comparisons"],
+      ["/research/", "Research overview", "How LLM Labels Change Comparisons"],
       ["/research/masters/", "MSc case study", "15 semi-structured interviews"],
-      ["/research/recruitment-system/", "Systems case study", "Recruitment Management System"]
+      ["/research/recruitment-system/", "Systems case study", "Screening Transparency and Human Review in Recruitment Systems"]
     ]) {
       await go(mobile, base + path, label);
       await mobile.locator("#main-content").getByText(expected, { exact: false }).first().waitFor({ timeout: 12000 });
@@ -104,54 +104,39 @@ async function go(page, url, label) {
       }
     }
     await go(mobile, base + "/", "Research homepage mobile reread");
-    const cards = mobile.locator(".hz-featured-card");
-    assert.equal(await cards.count(), 4);
-    const homeDemoHref = await mobile.locator(".hz-featured-card a").filter({ hasText: "Interactive demo" }).first().getAttribute("href");
+    const rows = mobile.locator(".hz-paper-row");
+    assert.equal(await rows.count(), 4);
+    const homeDemoHref = await mobile.locator(".hz-paper-row a").filter({ hasText: "live demo" }).last().getAttribute("href");
     assert.ok(homeDemoHref && homeDemoHref.endsWith("/assets/recruitment-demo.html"), "Homepage demo link incorrect: " + homeDemoHref);
     await mobile.screenshot({ path: resultsDir + "/mobile-home.png", fullPage: true });
-    passed("Four research/project cards and recruitment demo link are present on live homepage");
+    passed("Four research/project rows and recruitment demo link are present on live homepage");
 
     // Verify the current homepage itself, not only the recruitment demo.
     const desktopHome = await context.newPage();
     desktopHome.on("pageerror", (error) => runtimeErrors.push(error.message));
     await desktopHome.setViewportSize({ width: 1440, height: 900 });
     await go(desktopHome, base + "/", "Desktop academic homepage");
-    const desktopCards = desktopHome.locator(".hz-featured-card");
-    assert.equal(await desktopCards.count(), 4);
-    const desktopGeometry = await desktopCards.evaluateAll((items) => items.map((card) => ({
-      box: (() => { const r = card.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; })(),
-      rows: Array.from(card.children).map((element) => element.getBoundingClientRect().top)
-    })));
-    assert.ok(desktopGeometry.every((item) => item.rows.length === 6), "Each card must have six alignment rows");
-    for (const [left, right] of [[0, 1], [2, 3]]) {
-      assert.ok(Math.abs(desktopGeometry[left].box.y - desktopGeometry[right].box.y) < 2, "Paired desktop cards must start together");
-      assert.ok(Math.abs(desktopGeometry[left].box.height - desktopGeometry[right].box.height) < 2, "Paired desktop cards must have equal heights");
-      for (let row = 0; row < 6; row++) {
-        assert.ok(Math.abs(desktopGeometry[left].rows[row] - desktopGeometry[right].rows[row]) < 2, "Card section " + (row + 1) + " misaligned within pair " + left);
+    const desktopRows = desktopHome.locator(".hz-paper-row");
+    assert.equal(await desktopRows.count(), 4);
+    const desktopGeometry = await desktopRows.evaluateAll((items) => items.map((row) => {
+      const r = row.getBoundingClientRect();
+      const media = row.querySelector(".hz-paper-media").getBoundingClientRect();
+      const info = row.querySelector(".hz-paper-info").getBoundingClientRect();
+      return { x: r.x, y: r.y, width: r.width, height: r.height, mediaX: media.x, infoX: info.x };
+    }));
+    for (let i = 0; i < desktopGeometry.length; i++) {
+      assert.ok(desktopGeometry[i].infoX > desktopGeometry[i].mediaX + 100, "Desktop row " + i + " should place text to the right of thumbnail");
+      if (i > 0) {
+        assert.ok(desktopGeometry[i].y >= desktopGeometry[i - 1].y + desktopGeometry[i - 1].height, "Desktop rows should stack vertically without overlap");
       }
     }
-    assert.ok(desktopGeometry[2].box.y > desktopGeometry[0].box.y + desktopGeometry[0].box.height, "Second card row must begin below first");
     const desktopOverflow = await desktopHome.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
       content: document.documentElement.scrollWidth
     }));
     assert.ok(desktopOverflow.content <= desktopOverflow.viewport + 2, "Desktop overflow: " + JSON.stringify(desktopOverflow));
     await desktopHome.screenshot({ path: resultsDir + "/desktop-home.png", fullPage: true });
-    passed("Desktop: two-by-two cards, aligned content rows, no horizontal overflow");
-    const firstCard = desktopCards.first();
-    await firstCard.hover();
-    await desktopHome.waitForTimeout(350);
-    const hoveredBox = await firstCard.boundingBox();
-    const neighborBox = await desktopCards.nth(1).boundingBox();
-    assert.ok(hoveredBox.width >= desktopGeometry[0].box.width * 1.045, "Hovered card did not scale up enough");
-    assert.ok(Math.abs(neighborBox.width - desktopGeometry[1].box.width) < 2, "Hover should not enlarge neighboring cards");
-    await desktopHome.screenshot({ path: resultsDir + "/desktop-home-hover.png", fullPage: true });
-    await desktopHome.mouse.move(1, 1);
-    await desktopHome.waitForTimeout(350);
-    const restoredBox = await firstCard.boundingBox();
-    assert.ok(Math.abs(restoredBox.width - desktopGeometry[0].box.width) < 2, "Card did not return to original width on mouse leave");
-    passed("Desktop hover gently enlarges only hovered card and smoothly restores it");
-
+    passed("Desktop: four left-thumbnail right-text research rows, no horizontal overflow");
 
     const dropdown = desktopHome.locator(".site-navigation-dropdown");
     await dropdown.locator("summary").click();
@@ -165,25 +150,25 @@ async function go(page, url, label) {
     await desktopHome.locator("h1").first().click();
     assert.equal(await dropdown.getAttribute("open"), null, "Outside click should close dropdown");
     passed("Projects dropdown opens with click/keyboard and closes with Escape/outside click");
-    for (const route of ["/research/genai-trust/", "/research/masters/", "/research/recruitment-system/", "/research/ai-trust-verification/"]) {
+    for (const route of ["/research/llm-labels-trust-reddit/demo/", "/research/masters/", "/research/ai-trust-verification/", "/research/recruitment-system/"]) {
       await dropdown.locator("summary").click();
       await dropdown.locator('a[href$="' + route + '"]').click();
       assert.equal(new URL(desktopHome.url()).pathname, route, "Project link must navigate to its own page");
       await go(desktopHome, base + "/", "Return from " + route);
     }
-    passed("All three project navigation links open distinct detail pages");
+    passed("All four project navigation links open distinct detail pages");
     await desktopHome.close();
 
     await go(mobile, base + "/", "Mobile homepage layout verification");
-    const mobileCards = mobile.locator(".hz-featured-card");
-    const mobileGeometry = await mobileCards.evaluateAll((items) => items.map((card) => {
+    const mobileRows = mobile.locator(".hz-paper-row");
+    const mobileGeometry = await mobileRows.evaluateAll((items) => items.map((card) => {
       const r = card.getBoundingClientRect();
       return { x: r.x, y: r.y, width: r.width, height: r.height };
     }));
     assert.equal(mobileGeometry.length, 4);
-    assert.ok(mobileGeometry.every((item) => Math.abs(item.x - mobileGeometry[0].x) < 2), "Mobile cards should use one aligned column");
+    assert.ok(mobileGeometry.every((item) => Math.abs(item.x - mobileGeometry[0].x) < 2), "Mobile rows should use one aligned column");
     for (let i = 1; i < mobileGeometry.length; i++) {
-      assert.ok(mobileGeometry[i - 1].y + mobileGeometry[i - 1].height < mobileGeometry[i].y, "Mobile cards should be stacked without overlap");
+      assert.ok(mobileGeometry[i - 1].y + mobileGeometry[i - 1].height <= mobileGeometry[i].y + 1, "Mobile rows should be stacked without overlap");
     }
     const mobileHomeWidth = await mobile.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
@@ -195,7 +180,7 @@ async function go(page, url, label) {
     assert.ok(mobileMenu && mobileMenu.x >= -1 && mobileMenu.x + mobileMenu.width <= 391, "Mobile Projects menu extends beyond viewport: " + JSON.stringify(mobileMenu));
     await mobile.keyboard.press("Escape");
     await mobile.screenshot({ path: resultsDir + "/mobile-home-verified.png", fullPage: true });
-    passed("Mobile: single-column cards, no overlap or page overflow, dropdown fully visible");
+    passed("Mobile: single-column rows, no overlap or page overflow, dropdown fully visible");
 
     await isolated.close();
 

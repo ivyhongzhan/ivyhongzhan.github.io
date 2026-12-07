@@ -38,4 +38,4 @@ To protect participant confidentiality under institutional ethics approval, raw 
 
 _Note: The manuscript PDF is currently undergoing final revision and will be posted once updated._
 
-[Back to research overview]({{ '/research/' | relative_url }}) · [AI-trust research]({{ '/research/genai-trust/' | relative_url }})
+[Back to home]({{ '/' | relative_url }}) · [Research overview]({{ '/research/' | relative_url }}) · [LLM Annotation Audit Demo]({{ '/research/llm-labels-trust-reddit/demo/' | relative_url }})

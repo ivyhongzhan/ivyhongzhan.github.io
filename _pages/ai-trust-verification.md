@@ -1,43 +1,38 @@
 ---
 layout: page
-title: "AI Trust & Verification"
+title: "AI Trust & Verification Workspace"
 permalink: /research/ai-trust-verification/
 nav: false
-description: "Interactive HCI prototype for human-led evidence review of AI-generated answers."
+description: "Claim-level review workspace and experimental study protocol for evaluating AI-generated information."
 ---
 
-# AI Trust & Verification
+## AI Trust & Verification Workspace
 
-**Independent HCI research prototype · 2026**
+**Independent Research · Prototype & Experimental Study Protocol · May 2026 – Nov 2026**
 
-**[Launch interactive demo](https://ivyhongzhan.github.io/ai-trust-verification/)** · **[View source and tests](https://github.com/ivyhongzhan/ai-trust-verification)** · [Research rationale](https://github.com/ivyhongzhan/ai-trust-verification/blob/main/docs/RESEARCH_RATIONALE.md) · [Proposed evaluation](https://github.com/ivyhongzhan/ai-trust-verification/blob/main/docs/STUDY_PROTOCOL.md)
+**[Live Demo](https://ivyhongzhan.github.io/ai-trust-verification/)** · **[Code & Tests](https://github.com/ivyhongzhan/ai-trust-verification)** · **[Design Rationale](https://github.com/ivyhongzhan/ai-trust-verification/blob/main/docs/RESEARCH_RATIONALE.md)** · **[Study Protocol](https://github.com/ivyhongzhan/ai-trust-verification/blob/main/docs/STUDY_PROTOCOL.md)**
 
-## Research question
+## Motivation & connection to my empirical research
 
-How does a claim–evidence workspace, compared with an answer and free-form notes, affect the quality of evidence-grounded judgments and the effort of reviewing AI-generated informational answers?
+In my audit of LLM-labeled AI-trust discourse across 39 Reddit communities ([Interactive Audit Demo]({{ '/research/llm-labels-trust-reddit/demo/' | relative_url }})), trust and distrust function as distinct, multi-dimensional judgments rather than opposite ends of a single score, and community-level text labels alone cannot observe how individuals verify claims before acting on an AI answer.
 
-This is a **proposed question**, not a tested outcome. No user study has been conducted, and the prototype is not an automated fact-checker or a validated intervention for improving trust calibration.
+Motivated by those measurement and behavioral findings, I built **AI Trust & Verification Workspace** to examine an individual-level interaction question:
 
-## Working prototype
+> How does a structured claim–evidence workspace, compared with reading an AI answer alongside free-form notes, affect judgment quality and verification effort across different stakes of intended use?
 
-I designed and implemented a human-led React, TypeScript and Vite application that lets a person:
+## System design
 
-- Create and edit claims from an AI-generated answer.
-- Add evidence excerpts and classify each source's relationship to a claim as supporting, challenging or contextual.
-- Record explicit human judgments, including unresolved and mixed-evidence conclusions.
-- Separate evidence assessment from trust/distrust reflections and an intended-use decision.
-- Save records in the browser and import/export JSON or export Markdown.
+Built with **React, TypeScript, and Vite**, the workspace structures verification around individual claims rather than whole-response thumbs-up/down ratings:
 
-The demonstration provides **synthetic claims, sources and scenarios**. It does not use live model outputs, independently verify sources or assign an objective reliance score.
+- **Intended-use framing:** Contrasts low-stakes personal planning with higher-stakes public communication scenarios before review begins.
+- **Claim-level decomposition:** Breaks an AI-generated response into discrete, editable claims with explicit completion status (`Unreviewed`, `Supported`, `Contradicted`, `Mixed`, `Unresolved`).
+- **Source-limitation tracking:** Lets reviewers attach source excerpts to each claim, classify evidential relationships (supporting, challenging, contextual), and document missing scope conditions or provenance limits.
+- **Separate trust and distrust rationales:** Provides distinct fields for recording reasons to trust, reasons to distrust, and remaining uncertainty prior to an action decision, with browser persistence and JSON/Markdown export.
 
-## Connection to my research
+## Experimental study protocol
 
-My empirical study, [*Beyond the Aggregate*]({{ '/research/genai-trust/' | relative_url }}), describes patterns in released computational labels of AI trust and distrust across technical Reddit communities and time. It does **not** observe how individuals verify answers or rely on AI.
+Alongside the software artifact, I wrote a **randomized experimental protocol** and synthetic scenario packs comparing structured claim-by-claim evidence review against free-form note-taking across personal-planning and public-communication tasks, specifying measures for evidence-grounded judgment quality and review effort.
 
-The prototype responds to that unresolved human–AI interaction question by making evidence, uncertainty and intended use inspectable. Its design rationale motivates a future comparison; it is **not an empirically supported conclusion** from the Reddit study.
+*Status:* Working prototype, scenario materials, and study protocol are complete; participant data collection has not started. The live demo uses synthetic scenarios for inspection.
 
-## Evaluation status and limitations
-
-A formative evaluation and a later randomized comparison with free-form note-taking are **proposals only**. No participants, ethics approval, usability findings or demonstrated improvements in decision quality are claimed. The research protocol and verification report describe the proposed measures, implementation checks and remaining work.
-
-**[Try the interactive prototype](https://ivyhongzhan.github.io/ai-trust-verification/)** · [GitHub repository](https://github.com/ivyhongzhan/ai-trust-verification) · [Verification report](https://github.com/ivyhongzhan/ai-trust-verification/blob/main/docs/VERIFICATION.md)
+[Back to home]({{ '/' | relative_url }}) · [Research overview]({{ '/research/' | relative_url }})
