@@ -68,14 +68,15 @@ Computational and qualitative research, recruitment systems, and AI review tools
   </div>
 </article>
 <article class="hz-featured-card">
-  <div class="hz-featured-eyebrow">2023 · MSc dissertation · University of York</div>
-  <h3>Cross-platform Social Media & Information Practices</h3>
-  <p class="hz-featured-question">How do different platform and cultural environments shape Chinese students' communication and sense of belonging in the UK?</p>
-  <p><span class="hz-featured-label">My work.</span> I designed and conducted 15 semi-structured interviews, recorded and prepared the materials, and used NVivo and Excel for thematic analysis and organization.</p>
-  <p><span class="hz-featured-label">Findings.</span> Interview coding and social-media-post analysis identified platform-specific communication, language barriers, and cross-platform credibility checking in students’ accounts of cultural adaptation.</p>
+  <div class="hz-featured-eyebrow">2026 · Sole-author manuscript · PACM HCI (CSCW) under review</div>
+  <h3>Making University Policies Actionable</h3>
+  <p class="hz-featured-question">How do international students connect social platforms, formal policies, and peer help to act on institutional rules?</p>
+  <p><span class="hz-featured-label">My work.</span> I conducted 15 semi-structured interviews at a UK university, coded them in NVivo, and analyzed 55 first-hand information episodes and 13 cautionary accounts.</p>
+  <p><span class="hz-featured-label">Findings.</span> Separating credibility, personal applicability, and actionability shows where terminology, missing scope, and social costs of asking stall checking.</p>
   <div class="hz-featured-links">
-    <a href="{{ '/research/masters/' | relative_url }}">Research case study & methods</a>
-    <a href="https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit">2026 Python companion (synthetic data)</a>
+    <a href="{{ '/research/masters/' | relative_url }}">Study &amp; findings</a>
+    <a href="https://github.com/ivyhongzhan/university-policy-articulation-work">Replication package</a>
+    <a href="https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit">Validation toolkit</a>
   </div>
 </article>
 <article class="hz-featured-card">

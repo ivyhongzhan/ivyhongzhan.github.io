@@ -1,50 +1,41 @@
 ---
 layout: page
-title: "Cross-platform Information Practices"
+title: "Making University Policies Actionable Through Collaborative Articulation Work"
 permalink: /research/masters/
 nav: false
-description: "MSc research on cross-platform social media, information credibility and cultural belonging."
+description: "Making University Policies Actionable Through Collaborative Articulation Work Among Chinese International Students."
 ---
 
-**MSc dissertation · University of York · 2023**<br>
-**Hong Zhan**
+## Making University Policies Actionable Through Collaborative Articulation Work Among Chinese International Students
 
-**Dissertation:** _Differences between the Use of Social Media by Chinese Students in the UK and Their Home Country's Mainstream Media Culture_
+**Hong Zhan · Independent Researcher**<br>
+_Sole-author manuscript under review at PACM HCI (CSCW)_
 
-> How does the use of social media by Chinese students studying in the UK impact their sense of cultural identity and belonging?
+## Research questions
 
-I examined how Chinese students in the UK used social media across linguistic, cultural, and platform contexts, and how they described communication, information credibility, and belonging.
+1. How do Chinese students at a UK university allocate questions among Chinese-language social platforms, institutional materials, and interpersonal sources?
+2. What uncertainties prompt further consultation, and how do students address terminology mismatches, missing scope conditions, and repeated claims?
+3. How do peers help students interpret information and proceed, and what relational conditions shape whether students ask?
 
 ## What I did
 
-- Designed and conducted **15 semi-structured interviews** with Chinese students studying in the UK.
-- Recorded, transcribed, translated, and organized the interview materials.
-- Coded interviews thematically in **NVivo**, using **Excel** to organize the analysis.
-- Analyzed social-media posts alongside the interviews to examine participation and information evaluation.
+- Designed and conducted **15 semi-structured interviews** (~60 minutes each, in Mandarin) with full-time Chinese students at one UK university between February and September 2023 (**11 one-year master’s students** resident `<1 year` and **4 undergraduates** resident `2–3 years` across humanities, social sciences, engineering, health, and life sciences).
+- Recorded, transcribed, and coded the interview transcripts thematically in **NVivo**, analyzed social-media posts (40 public-post excerpts across Xiaohongshu, Zhihu, Weibo, Douyin, Reddit, Trustpilot, and The Student Room) alongside 17 interview-derived WeChat vignettes as contextual background, and constructed a structured **episode matrix**.
+- Analyzed **55 first-hand information episodes** alongside **13 secondhand cautionary accounts**, and conducted individual face-to-face member-checking follow-ups with all 15 participants.
 
 ## Main findings
 
-The analysis identified platform-specific communication practices, language barriers to participation, and cross-platform credibility checking. Students’ accounts also addressed perceived differences in media environments, platform norms, and content restrictions.
+- **Distinguishing credibility, personal applicability, and actionability.** Students used Chinese-language platforms to discover opportunities and experiential vocabulary while screening promotional cues (_ruanguang_ and _yinliu_), consulted institutional handbooks and UK public portals (GOV.UK, NHS, HMRC, DVSA, council websites) for formal thresholds, and still needed staff or peers when a credible rule left their individual case open or contested in practice.
+- **Repairing terminology, scope, and provenance across languages and platforms.** All 15 participants encountered terminology barriers—either broad vernacular Chinese labels collapsing distinct institutional procedures (e.g., Basic vs. Enhanced DBS; prior informed consent vs. post-experiment debriefing; fiber vs. CO₂ laser cutter) or literal English translations missing institutional terms (_COSHH_, _burden of proof_, _repeat prescriptions_, _Travel Grant_). Students also had to restore detached dates, jurisdictions, or cohort conditions, and determine whether multi-platform repetition reflected independent support or single-source reposting.
+- **Peer articulation and the social costs of verification.** Peers supplied local system diagnostics, physical library/source locations, draft feedback, language brokering, and practical resources. Yet available help went unused when asking risked **competence exposure**, **relational imposition** on busy peers, or **competitive disclosure**. External-object framing, approaching non-competing seniors privately, and showing visible prior effort made questions easier to ask.
 
-These themes describe participants’ experiences of cultural adaptation. They are qualitative interpretations, rather than estimates of how common these experiences are among Chinese students generally.
+## Replication package and companion validation toolkit
 
-## Materials and methods
+To protect participant confidentiality under institutional ethics approval, raw recordings, full Mandarin transcripts, verbatim group-chat records, and institution-identifying markers remain private.
 
-Participant recordings, transcripts, identities, and identifiable posts remain private. The completed dissertation and original coding exports are no longer available for review; this page summarizes the study rather than reconstructing its full analysis.
+- **[Supplementary Replication Package (`university-policy-articulation-work`)](https://github.com/ivyhongzhan/university-policy-articulation-work)** — De-identified bilingual interview guide (`S1`), 15-participant overview (`S2`), three-family NVivo coding framework (`S3`), 55 first-hand information episodes matrix (`S4`), 13 secondhand cautionary accounts matrix (`S5`), and a zero-dependency Python verification script (`verify_package.py`).
+- **[Python Codebook & Episode Matrix Validation Toolkit (`msc-qualitative-analysis-toolkit`)](https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit)** — Standard-library Python utility with unit tests and CI that validates structured codebooks and episode coding exports (illustrated with synthetic annotations modeled on `Source_Allocation`, `Repair_Work`, and `Peer_Articulation`).
 
-<details>
-<summary>Surviving study-planning record</summary>
-
-The 2023 ethics-application draft records an interview study using WeChat, with three initial recruits followed by snowball referrals and a planned age range of 18–26. The interview guide covered platform choices and interactions, perceived media and language differences, and communication and adaptation. These were planning details, not verified characteristics of the final sample.
-
-The draft does not document the final recruitment process, coding decisions, saturation, reflexive account, translation checks, or an ethics-approval decision. It remains private because it contains personal identifiers.
-
-</details>
-
-## 2026 Python companion
-
-I later developed a [Python toolkit](https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit) to check codebooks and coded segments and produce descriptive summaries. It uses fictional examples; the 2023 dissertation used NVivo, and the toolkit does not reanalyze its interviews or reproduce its findings.
-
-The tables help inspect coding consistency and coverage. Frequency alone does not establish a theme’s importance, and ID-format checks do not anonymize data.
+_Note: The manuscript PDF is currently undergoing final revision and will be posted once updated._
 
 [Back to research overview]({{ '/research/' | relative_url }}) · [AI-trust research]({{ '/research/genai-trust/' | relative_url }})

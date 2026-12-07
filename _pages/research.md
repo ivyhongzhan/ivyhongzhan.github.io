@@ -17,13 +17,13 @@ _Neither_ is the most frequent pooled label (**41.7%**), while _Trust_ leads in 
 
 [Read the study and findings]({{ '/research/genai-trust/' | relative_url }}) · [Code and results](https://github.com/ivyhongzhan/genai-trust-reddit-analysis) · [Preprint](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7671698)
 
-## Cross-platform information practices
+## Making University Policies Actionable Through Collaborative Articulation Work
 
-**MSc dissertation · University of York · 2023**
+**Sole-author research · 2026 · Under review at PACM HCI (CSCW)**
 
-I designed and conducted **15 semi-structured interviews** with Chinese students in the UK. I recorded, transcribed, translated, and coded the interviews in NVivo, used Excel for organization, and analyzed social-media posts. The analysis identified platform-specific communication practices, language barriers, and cross-platform credibility checking.
+Based on **15 semi-structured interviews** with Chinese students at a UK university (2023), I coded the transcripts in NVivo, analyzed social-media posts as contextual background, and constructed an episode matrix of **55 first-hand information episodes** and **13 secondhand cautionary accounts**. Using situational relevance, cognitive authority, and articulation work, the study separates credibility, personal applicability, and actionability across multi-platform repair and interpersonal help-seeking.
 
-[Read the MSc case study]({{ '/research/masters/' | relative_url }}) · [2026 Python companion with fictional examples](https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit)
+[Read the study and findings]({{ '/research/masters/' | relative_url }}) · [Replication package (S1–S5 matrices)](https://github.com/ivyhongzhan/university-policy-articulation-work) · [Python validation toolkit](https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit)
 
 ## Recruitment Management System
 

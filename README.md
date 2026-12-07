@@ -15,13 +15,13 @@ Across 8,519 valid trust/distrust classifications from five technical Reddit com
 
 ## Selected Research & Systems Work
 
-### MSc — Cross-platform Social Media & Information Practices (2023)
+### Making University Policies Actionable Through Collaborative Articulation Work Among Chinese International Students (2026)
 
-**Research question:** How do cross-platform communication experiences, information credibility and cultural differences shape Chinese students' social-media use in the UK?
+_Sole-author research · Manuscript under review at PACM HCI (CSCW)_
 
-**Methods:** Designed and conducted 15 semi-structured interviews; transcribed, translated and organized materials; conducted NVivo-assisted thematic analysis. This qualitative study examined participation barriers, cross-platform information practices and cultural belonging. Interview transcripts and identifying participant records are not public.
+**Methods & evidence:** Designed and conducted 15 semi-structured interviews with Chinese students at a UK university (2023); coded transcripts in NVivo, analyzed social-media posts as contextual background, and constructed an episode matrix of **55 first-hand information episodes** and **13 secondhand cautionary accounts**. Raw recordings and full Mandarin transcripts remain private under ethics approval.
 
-[Read the MSc research case study](https://ivyhongzhan.github.io/Ivyhongzhan/research/masters/) · [2026 Python methods companion (synthetic data)](https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit)
+[Project page](https://ivyhongzhan.github.io/research/masters/) · [Supplementary replication package (S1–S5 matrices)](https://github.com/ivyhongzhan/university-policy-articulation-work) · [Python validation toolkit](https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit)
 
 ### Recruitment Management System — BEng Topic (2021), Software Implementation (2026)
 
