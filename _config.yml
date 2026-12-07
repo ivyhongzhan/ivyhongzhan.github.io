@@ -7,7 +7,7 @@ description: >-
   Hong (Ivy) Zhan's academic website featuring research in human–AI interaction, computational social science, information science, and software projects.
 
 url: "https://ivyhongzhan.github.io"
-baseurl: "/Ivyhongzhan"
+baseurl: ""
 
 # Footer text
 footer_text: >-
