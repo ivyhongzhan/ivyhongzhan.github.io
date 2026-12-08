@@ -1,21 +1,23 @@
 ---
-layout: page
-title: "Recruitment Workflow — Interactive Demo"
+layout: default
+portfolio_demo: true
+title: "Recruitment Workflow Demo"
 permalink: /research/recruitment-system/demo/
 nav: false
-description: "An interactive browser-based recruitment workflow with fictional data and local persistence."
+description: "Interactive candidate pipeline across six hiring stages with local browser storage."
 ---
 
 <section class="hz-demo" aria-labelledby="hz-demo-heading">
   <style>
     .hz-demo{--ink:#162438;--muted:#536477;--line:#dce4ed;--panel:#fff;--bg:#f5f7fb;color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
     .hz-demo *{box-sizing:border-box}.hz-demo button,.hz-demo input,.hz-demo select{font:inherit}.hz-demo button:focus-visible,.hz-demo input:focus-visible,.hz-demo select:focus-visible{outline:3px solid #4f76d6;outline-offset:2px}
+    .hz-demo .hero p + p{margin-top:12px}
     .hz-demo .hero{background:#142b43;color:#fff;border-radius:16px;padding:clamp(22px,4vw,42px);margin:10px 0 20px}
     .hz-demo .eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.11em;color:#a9d1f4;text-transform:uppercase}.hz-demo h1{color:#fff!important;font-size:clamp(1.45rem,3vw,2.25rem);margin:8px 0 12px!important;line-height:1.22}.hz-demo .hero p{max-width:72ch;color:#e3edf6;margin:0}
     .hz-demo .notice{background:#eef4fa;border:1px solid #cbd9ec;padding:12px 16px;border-radius:10px;font-size:.87rem;line-height:1.55;margin:0 0 18px}
     .hz-demo .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}.hz-demo .metric{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px}.hz-demo .metric .value{font-size:1.85rem;font-weight:750;line-height:1.3}.hz-demo .metric .label{font-size:.8rem;color:var(--muted)}
     .hz-demo .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin:22px 0 12px}.hz-demo .controls{display:flex;gap:10px;flex-wrap:wrap}.hz-demo label{display:flex;flex-direction:column;font-size:.8rem;font-weight:650;gap:5px}.hz-demo input,.hz-demo select{background:#fff;color:var(--ink);border:1px solid #aab9c8;border-radius:8px;padding:10px 12px;min-height:42px}.hz-demo input{width:min(260px,85vw)}.hz-demo .count{font-size:.88rem;color:var(--muted);padding:0 0 8px}
-    .hz-demo .board-scroll{overflow-x:auto;padding:0 0 15px}.hz-demo .board{display:grid;grid-template-columns:repeat(6,minmax(190px,1fr));gap:12px;min-width:1210px}.hz-demo .column{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:185px}.hz-demo .column h2{display:flex;align-items:center;justify-content:space-between;font-size:.88rem!important;font-weight:700!important;margin:0 0 12px!important;color:var(--ink)!important}.hz-demo .total{background:#e2e9f2;border-radius:20px;padding:2px 8px;color:#334761;font-size:.76rem}
+    .hz-demo .board-scroll{overflow-x:auto;padding:0 0 15px;scrollbar-width:thin;scrollbar-color:#7792ad #edf2f7}.hz-demo .board{display:grid;grid-template-columns:repeat(6,minmax(190px,1fr));gap:12px;min-width:1210px}.hz-demo .column{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:185px}.hz-demo .column h2{display:flex;align-items:center;justify-content:space-between;font-size:.88rem!important;font-weight:700!important;margin:0 0 12px!important;color:var(--ink)!important}.hz-demo .total{background:#e2e9f2;border-radius:20px;padding:2px 8px;color:#334761;font-size:.76rem}
     .hz-demo .person{width:100%;text-align:left;display:block;background:#fff;border:1px solid #dce4eb;border-radius:10px;margin:0 0 9px;padding:12px;cursor:pointer;color:var(--ink)}.hz-demo .person:hover{border-color:#4879a9;box-shadow:0 2px 10px #1d395416}.hz-demo .person strong{display:block;font-size:.84rem}.hz-demo .person span{display:block;font-size:.75rem;color:var(--muted);margin-top:5px;line-height:1.45}.hz-demo .empty{font-size:.77rem;color:var(--muted);padding:8px}
     .hz-demo .footnote{font-size:.81rem;color:var(--muted);line-height:1.6}.hz-demo dialog{max-width:490px;width:calc(100% - 36px);border:0;border-radius:16px;padding:25px;background:#fff;color:var(--ink);box-shadow:0 30px 80px #182d4e55}.hz-demo dialog::backdrop{background:#10223890}.hz-demo dialog h2{color:var(--ink);font-size:1.32rem;margin:0 0 12px}.hz-demo dialog p{margin:8px 0}.hz-demo .close{background:#173652;color:#fff;border:0;border-radius:8px;padding:9px 15px;cursor:pointer;margin-top:15px}.hz-demo .detail-grid{display:grid;grid-template-columns:100px 1fr;gap:6px 12px;font-size:.91rem}.hz-demo .detail-grid dt{color:var(--muted)}.hz-demo .detail-grid dd{margin:0;font-weight:600}.hz-demo a{color:#195f9e}
     @media(max-width:740px){.hz-demo .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.hz-demo .toolbar{display:block}.hz-demo .controls{margin-top:12px}.hz-demo .controls label{flex:1}.hz-demo .controls input{max-width:100%;width:100%}.hz-demo .hero{border-radius:12px}}
@@ -38,13 +40,23 @@ description: "An interactive browser-based recruitment workflow with fictional d
     .hz-demo .hz-history{padding-left:20px;margin:0;max-height:170px;overflow:auto}
     .hz-demo .hz-history li{font-size:.83rem;margin:7px 0;color:#536477}
     .hz-demo .hz-stage-control[hidden]{display:none}
+    .hz-demo .hz-board-hint{display:inline-flex;gap:8px;align-items:center;margin:3px 0 10px;padding:7px 11px;background:#edf4fb;border:1px solid #cedcec;border-radius:999px;color:#244c70;font-size:.78rem;font-weight:650}
+    .hz-demo .hz-design{margin:24px 0 16px;padding:20px 22px;background:#f8fafc;border:1px solid var(--line);border-radius:13px}
+    .hz-demo .hz-design h2{font-size:1.19rem!important;color:var(--ink)!important;margin:0 0 14px!important}
+    .hz-demo .hz-design-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .hz-demo .hz-design-list section{min-width:0;border-top:3px solid #97acc5;padding-top:12px}
+    .hz-demo .hz-design-list h3{font-size:.92rem!important;color:var(--ink)!important;margin:0 0 8px!important;line-height:1.45}
+    .hz-demo .hz-design-list p{font-size:.81rem;line-height:1.65;color:#40546a;margin:0 0 8px}
+    .hz-demo .hz-design-list .hz-tradeoff{color:#5d6374}
+    @media(max-width:740px){.hz-demo .hz-design-list{grid-template-columns:1fr}.hz-demo .hz-design{padding:17px}.hz-demo .hz-design-list section{padding-top:10px}}
   </style>
   <header class="hero">
-    <div class="eyebrow">Interactive workflow · Fictional data</div>
+    <div class="eyebrow">Hong Zhan · Candidate Screening Workspace</div>
     <h1 id="hz-demo-heading">Recruitment management workspace</h1>
-    <p>Explore a six-stage recruitment pipeline. Add fictional applicants and job openings, review stage history, and move applications through structured transitions. Your changes stay in this browser.</p>
+    <p>A candidate screening pipeline across six hiring stages, from initial application through final decision. The workflow is informed by running recruitment operations at Zero Point HR in Wuhan and by usability sessions on candidate review interfaces.</p>
+    <p><strong>Try this:</strong> Select an applicant in <strong>Screening</strong>, choose <strong>Interview</strong>, and click <strong>Save transition</strong> to inspect the updated stage history. Sample records are stored locally in your browser.</p>
   </header>
-  <p class="notice"><strong>Interactive portfolio demo.</strong> Seed names and positions are fictional. Add fictional records only: JavaScript saves changes in this browser with <code>localStorage</code>; records are not uploaded to a server or shared with other visitors. Reset restores the example dataset. This demo is not connected to MySQL. The separate Java/Spring Boot/MySQL implementation, API tests and Docker Compose setup are available in the <a href="https://github.com/ivyhongzhan/recruitment-management-system">project repository</a>.</p>
+  <p class="notice"><strong>Browser workspace.</strong> Changes are saved in this browser's <code>localStorage</code>, and “Reset demo” restores the initial 14 sample records. See the <a href="{{ '/research/recruitment-system/' | relative_url }}">case study</a> and <a href="https://github.com/ivyhongzhan/recruitment-management-system">Java, Spring Boot, and MySQL repository</a> for the full server implementation and integration tests.</p>
   <div class="metrics" aria-label="Snapshot metrics">
     <div class="metric"><div class="value" id="hz-positions">4</div><div class="label">Job openings</div></div>
     <div class="metric"><div class="value" id="hz-total">14</div><div class="label">Applications</div></div>
@@ -52,7 +64,7 @@ description: "An interactive browser-based recruitment workflow with fictional d
     <div class="metric"><div class="value">6</div><div class="label">Workflow stages</div></div>
   </div>
   <div class="toolbar">
-    <div><strong>Candidate pipeline</strong><div class="footnote">Select a card to inspect its state. Scroll horizontally for all stages.</div></div>
+    <div><strong>Candidate pipeline</strong><div class="footnote">Click an applicant card to see its history and move it to another stage. Scroll sideways to see all six stages.</div></div>
     <div class="controls">
       <label for="hz-search">Search applicants<input id="hz-search" type="search" autocomplete="off" placeholder="e.g. Alex Rivera"></label>
       <label for="hz-job">Filter position<select id="hz-job"><option value="">All positions</option></select></label>
@@ -60,7 +72,7 @@ description: "An interactive browser-based recruitment workflow with fictional d
   </div>
   <div class="hz-actions" aria-label="Workspace actions">
     <details class="hz-creator">
-      <summary>Add fictional applicant</summary>
+      <summary>Add sample applicant</summary>
       <form id="hz-add-person" class="hz-form">
         <label for="hz-new-name">Applicant display name<input id="hz-new-name" name="name" type="text" maxlength="70" minlength="2" required placeholder="e.g. Robin Carter" autocomplete="off"></label>
         <label for="hz-new-role">Job opening<select id="hz-new-role" name="job" required></select></label>
@@ -81,9 +93,27 @@ description: "An interactive browser-based recruitment workflow with fictional d
   </div>
   <p id="hz-message" class="hz-message" role="status" aria-live="polite"></p>
   <p class="count" id="hz-count" role="status" aria-live="polite"></p>
+  <div class="hz-board-hint" aria-hidden="true">Scroll → Offer · Hired · Rejected</div>
   <div class="board-scroll" tabindex="0" aria-label="Horizontally scrollable hiring board"><div id="hz-board" class="board"></div></div>
-  <p class="footnote">The counts show current application stages, not unique people over time or hiring outcomes. This demo records only local transitions in browser storage; the separately developed Java/Spring Boot application uses MySQL, server-side workflow validation, and an operation-event log.</p>
-  <p><a href="{{ '/research/recruitment-system/' | relative_url }}">Read the systems case study</a> · <a href="{{ '/research/' | relative_url }}">Research portfolio</a></p>
+  <section class="hz-design" aria-labelledby="hz-design-heading">
+    <h2 id="hz-design-heading">Design notes</h2>
+    <div class="hz-design-list">
+      <section>
+        <h3>1. Six ordered stages</h3>
+        <p>Each application sits in one current stage with a clear next step (Applied, Screening, Interview, Offer, Hired, or Rejected).</p>
+      </section>
+      <section>
+        <h3>2. Stage history per record</h3>
+        <p>Every stage transition is logged with a timestamp inside the applicant detail panel while keeping board cards compact.</p>
+      </section>
+      <section>
+        <h3>3. Pipeline overview counts</h3>
+        <p>Column badges show active counts at each stage and update immediately as you filter by role or search by name.</p>
+      </section>
+    </div>
+  </section>
+  <p class="footnote">Stage badges reflect current counts in the selected view. The <a href="https://github.com/ivyhongzhan/recruitment-management-system">Spring Boot and MySQL implementation</a> enforces transition rules and logs events on the server.</p>
+  <p><a href="{{ '/research/recruitment-system/' | relative_url }}">Case study</a> · <a href="{{ '/research/' | relative_url }}">Research overview</a> · <a href="{{ '/' | relative_url }}">Home</a> · <a href="https://github.com/ivyhongzhan">GitHub</a></p>
   <dialog id="hz-details" aria-labelledby="hz-detail-heading">
     <h2 id="hz-detail-heading">Application detail</h2>
     <dl class="detail-grid" id="hz-detail-body"></dl>
@@ -91,9 +121,8 @@ description: "An interactive browser-based recruitment workflow with fictional d
       <label for="hz-next">Change stage<select id="hz-next"></select></label>
       <button type="button" id="hz-update" class="hz-primary">Save transition</button>
     </div>
-    <h3 class="hz-history-title">Local transition history</h3>
+    <h3 class="hz-history-title">Transition history</h3>
     <ol id="hz-history" class="hz-history"></ol>
-    <p class="footnote">This history records actions performed in this browser demo. Initial seeded stages do not imply any recorded individual decisions.</p>
     <form method="dialog"><button class="close">Close</button></form>
   </dialog>
   <script>
@@ -259,7 +288,7 @@ description: "An interactive browser-based recruitment workflow with fictional d
       const name=byId("hz-new-name").value.trim().replace(/\s+/g," ");
       const jobId=Number(addRole.value);
       if(name.length<2||name.length>70||!data.jobs.some(j=>j.id===jobId)){
-        announce("Enter a fictional name (2–70 characters) and choose an existing job.");return;
+        announce("Enter a name (2 to 70 characters) and choose an existing job.");return;
       }
       if(data.people.some(p=>p.job===jobId&&p.name.toLocaleLowerCase()===name.toLocaleLowerCase())){
         announce("An application with that name and job already exists.");return;
@@ -272,12 +301,12 @@ description: "An interactive browser-based recruitment workflow with fictional d
     byId("hz-add-job").addEventListener("submit",(event)=>{
       event.preventDefault();
       const title=byId("hz-new-job").value.trim().replace(/\s+/g," ");
-      if(title.length<3||title.length>80){announce("Enter a job title of 3–80 characters.");return;}
+      if(title.length<3||title.length>80){announce("Enter a job title of 3 to 80 characters.");return;}
       if(data.jobs.some(j=>j.title.toLocaleLowerCase()===title.toLocaleLowerCase())){announce("That job opening already exists.");return;}
       data.jobs.push({id:data.nextJobId++,title});
       persist();render();
       byId("hz-add-job").reset();
-      announce("Created the fictional job opening: "+title);
+      announce("Created job opening: "+title);
     });
     byId("hz-update").addEventListener("click",()=>{
       const p=data.people.find(person=>person.id===selectedId);

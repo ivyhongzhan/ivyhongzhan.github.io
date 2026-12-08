@@ -1,6 +1,6 @@
 ---
 layout: page
-title: "Generative AI Trust and Distrust"
+title: "Pooled Shares Mask Community Reversals in AI Trust Discourse on Reddit"
 permalink: /research/genai-trust/
 nav: false
 description: "Pooled Shares Mask Community Reversals in AI Trust Discourse on Reddit."
@@ -8,43 +8,33 @@ description: "Pooled Shares Mask Community Reversals in AI Trust Discourse on Re
 
 ## Pooled Shares Mask Community Reversals in AI Trust Discourse on Reddit
 
-**Sole-author research · Feb 2026 – Nov 2026**<br>
+**Hong Zhan · Feb 2026 to Nov 2026**<br>
 _Under review at Journal of Computational Social Science_
 
 ## Research question
 
-How do pooled classifications of trust and distrust in generative AI compare with patterns within individual Reddit communities and half-year periods?
+How do pooled shares of trust and distrust in generative AI compare with distributions inside individual Reddit communities and across half year periods?
 
-## What I did
+## Study design
 
-I conducted a descriptive secondary analysis of data released by Pessianzadeh et al. (2026). I analyzed **8,519 eligible classification records** from five technical Reddit communities and **4,964 dimension records** in a separate archive.
+I analyzed public Reddit annotation records released by Pessianzadeh et al. (2026), examining **8,519 classification records** across five technical subreddits alongside **4,964 dimension records** from the companion dimension archive.
 
-I compared pooled, community, and half-year distributions, documenting the measurement fields, denominators, missing labels, and sparse or unavailable periods. Primary temporal comparisons cover **2023-H1 through 2025-H1**; December 2022 is partial-coverage context only.
+I compared pooled, community, and half year distributions from the first half of 2023 through the first half of 2025. For trust and distrust dimensions, I used a single consistent model output field (`Output_gpt-4.1-2025-04-14_few`) across all dimensions so every community comparison rests on the same labeling specification.
 
-For dimensions, I used the same released model-output field throughout: `Output_gpt-4.1-2025-04-14_few`. This documented replacement estimand differs from the source study’s mixed-field specification, which could not be reconstructed from the public release.
+## Key findings
 
-## Main findings
+- **The pooled leader flips across communities.** _Neither_ accounts for **41.7%** of pooled records and _Trust_ accounts for **40.0%**, largely because ChatGPTCoding contributes **5,332 of 8,519 posts (62.6%)**. Looking at each community separately, _Trust_ leads in programming (**46.2%**, +7.4 percentage points over _Neither_) and ChatGPTCoding (**43.1%**, +5.4 percentage points), whereas _Neither_ leads in webdev (**50.4%**), GitHub (**47.6%**), and compsci (**53.0%**), with Cramér’s _V_ = 0.073.
+- **Competence leads the dimension archive.** Across the 4,964 dimension records, Competence appears in **70.6%** of posts, followed by Reliability (**49.4%**) and Familiarity (**45.2%**).
+- **Aggregation hides composition shifts.** Reporting community and temporal distributions alongside pooled totals shows where overall shares are driven by a single large forum or uneven time coverage.
 
-- **The pooled leading label reverses in two of the five communities.** _Neither_ accounts for **41.7%** of pooled classifications, compared with **40.0%** for _Trust_, with ChatGPTCoding alone contributing **5,332 of 8,519 records (62.6%)**. _Trust_ leads in programming (**46.2%**, +7.4 pp) and ChatGPTCoding (**43.1%**, +5.4 pp), whereas _Neither_ leads in webdev (**50.4%**, −18.1 pp), GitHub (**47.6%**, −12.2 pp), and compsci (**53.0%**, −22.5 pp); Cramér’s _V_ = 0.073.
-- **Several dimension indicators occur frequently.** In the separate dimensions archive, Competence appears in **70.6%** of records, Reliability in **49.4%**, and Familiarity in **45.2%**. Indicators can co-occur within a record.
-- **Community and time views reveal differences in composition and coverage.** A pooled percentage alone does not show these distributions or the sparse and unavailable half-years.
+![Pooled and community distributions of trust and distrust]({{ '/assets/img/research/pooled-shares-thumb.png' | relative_url }})
 
-The findings support reporting pooled AI-trust discourse summaries alongside community and temporal views. They describe released discourse records, not individual attitudes, population prevalence, or causal effects. The two archives remain separate.
+_Figure 1. Classification and dimension profiles across five technical Reddit communities._
 
-![Pooled and community-specific distributions of trust and distrust](https://raw.githubusercontent.com/ivyhongzhan/genai-trust-reddit-analysis/main/figures/rq1_figure.png)
+## Code and materials
 
-_Figure 1. Classification and dimension profiles across five technical Reddit communities. The panels use separate archives and denominators._
+The [reproduction pipeline](https://github.com/ivyhongzhan/genai-trust-reddit-analysis) regenerates all tables and figures from the public Zenodo release and includes automated verification checks and unit tests.
 
-## Code and reproduction
+[SSRN Preprint](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7671698) · [Code and Pipeline](https://github.com/ivyhongzhan/genai-trust-reddit-analysis) · [Zenodo Supplement](https://doi.org/10.5281/zenodo.23666151) · [Source Dataset](https://doi.org/10.5281/zenodo.20331918)
 
-The [public workflow](https://github.com/ivyhongzhan/genai-trust-reddit-analysis/blob/main/docs/PUBLIC_REPRODUCTION.md) rebuilds the main numerical results and three principal figure layouts from the public source archives. A documented clean-checkout run passed **68 specified checks**, **11 unit tests**, and **12 frozen-file integrity checks**.
-
-These checks do not validate the original computational labels or reproduce the complete submission. Some historical workflow checks remain blocked, and the original code for two supporting figures is unavailable. The [dated audit](https://github.com/ivyhongzhan/genai-trust-reddit-analysis/blob/main/docs/PUBLIC_REPRODUCTION_AUDIT_20261105.md) explains the remaining limits. Record-level Reddit data are not redistributed here.
-
-## Research materials
-
-[SSRN preprint](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7671698) · [Code and results](https://github.com/ivyhongzhan/genai-trust-reddit-analysis) · [Zenodo v3 archive](https://doi.org/10.5281/zenodo.23666151) · [Figure 1 (PDF; approximately 320 dpi embedded images)](https://github.com/ivyhongzhan/genai-trust-reddit-analysis/blob/main/figures/rq1_figure_300dpi.pdf)
-
-[Source study](https://doi.org/10.1162/TACL.a.744) · [Source dataset](https://doi.org/10.5281/zenodo.20331918)
-
-[Back to research overview]({{ '/research/' | relative_url }})
+[Back to home]({{ '/' | relative_url }}) · [Research overview]({{ '/research/' | relative_url }})

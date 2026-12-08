@@ -3,20 +3,20 @@ layout: academic-home
 title: About
 permalink: /
 nav: false
-description: Academic website of Hong (Ivy) Zhan — research in human–computer interaction, information science, and computational social science.
+description: Academic website of Hong (Ivy) Zhan, featuring research in human computer interaction, information science, and computational social science.
 ---
 
 ## About
 
-Hi, I’m Ivy. I study AI, information systems, and human behavior. I hold an MSc in Social Media and Management from the University of York and a BEng in Computer Science and Technology. My work bridges computational analysis, qualitative inquiry, and interactive system design to understand how people evaluate and act on digital information and generative AI.
+Hi, I’m Ivy. I study AI, information systems, and human behavior. I hold an MSc in Social Media and Management from the University of York and a BEng in Computer Science and Technology. My work combines computational analysis, qualitative interviews, and interactive system design to study how people evaluate and act on online information and generative AI.
 
-I currently have sole-authored manuscripts under review examining the measurement validity of LLM-based annotation, cross-community differences in AI-trust discourse, and international students’ collaborative information practices.
+My current papers examine measurement validity in LLM text annotation, differences in AI trust discussions across online communities, and collaborative information practices among international students.
 
-Before transitioning to research, I worked as a Strategy Analyst at TikTok Shop in London, modeling user behavior on a large-scale content-driven e-commerce platform using SQL, Python, and R. Earlier, I founded and led a 30-person recruitment operations company, where I independently designed and built its core Spring Boot/MySQL scheduling and workflow system supporting 3,000+ full-time placements and 100,000+ part-time shift matches. I have also volunteered in data and civic-tech roles with DataKind (London) and BetaNYC (New York).
+Before focusing on research, I worked as a Strategy Analyst at TikTok Shop in London, where I used SQL, Python, and R to model seller and buyer behavior on a large social commerce platform. Earlier, I founded and ran a recruitment operations company with a team of 30, where I built our core Spring Boot and MySQL scheduling and workflow system supporting more than 3,000 permanent placements and 100,000 shift matches. I have also volunteered on data and civic tech projects with DataKind in London and BetaNYC in New York.
 
 ## Research
 
-My research sits at the intersection of human–computer interaction, information science, and computational social science. Specifically, I investigate how people form trust judgments around generative AI and online information, and how researchers can reliably measure these behaviors at scale. Representative work is <span class="hz-paper-highlight-key">highlighted</span>.
+I work in human computer interaction, information science, and computational social science. I study how people judge trust in generative AI and online information, and how we can measure those behaviors reliably at scale. Representative papers are <span class="hz-paper-highlight-key">highlighted</span>.
 
 <style>
 .hz-paper-highlight-key{background:#fdf8d8;padding:1px 6px;border-radius:3px}
@@ -45,7 +45,7 @@ My research sits at the intersection of human–computer interaction, informatio
   <article class="hz-paper-row highlighted">
     <div class="hz-paper-media">
       <a href="{{ '/research/llm-labels-trust-reddit/demo/' | relative_url }}">
-        <img src="{{ '/assets/img/research/llm-labels-trust-reddit-thumb.png' | relative_url }}" alt="Between-community direction reversal diagnostics across seven LLM output fields" width="640" height="572" loading="lazy">
+        <img src="{{ '/assets/img/research/llm-labels-trust-reddit-thumb.png' | relative_url }}" alt="Direction reversal rates across seven LLM output fields" width="640" height="572" loading="lazy">
       </a>
     </div>
     <div class="hz-paper-info">
@@ -58,14 +58,14 @@ My research sits at the intersection of human–computer interaction, informatio
         <a href="https://github.com/ivyhongzhan/llm-labels-trust-reddit" target="_blank" rel="noopener noreferrer">code</a> /
         <a href="https://doi.org/10.5281/zenodo.24649333" target="_blank" rel="noopener noreferrer">supplement</a>
       </div>
-      <p class="hz-paper-desc">Audits a two-stage archive of 230,567 Reddit posts across 39 subreddits and seven OpenAI configurations, showing that within-community leaders (<em>Competence</em> first in 28 of 29 subreddits) hold across models while 42.8% of 3,766 pairwise between-community comparisons reverse direction across output fields, alongside two-sided Stage 1 gating disagreement against 2,633 human-coded records.</p>
+      <p class="hz-paper-desc">We audit a public archive of 230,567 Reddit posts across 39 subreddits labeled under seven OpenAI configurations and compare them against 2,633 human annotations. <em>Competence</em> ranks first inside 28 of 29 eligible subreddits under all seven configurations, yet 42.8% of 3,766 pairwise comparisons across communities flip direction when the output field changes.</p>
     </div>
   </article>
 
   <article class="hz-paper-row highlighted">
     <div class="hz-paper-media">
       <a href="{{ '/research/masters/' | relative_url }}">
-        <img src="{{ '/assets/img/research/articulation-work-thumb.png' | relative_url }}" alt="Multi-source consultation across 55 first-hand information episodes" width="640" height="427" loading="lazy">
+        <img src="{{ '/assets/img/research/articulation-work-thumb.png' | relative_url }}" alt="Sources consulted across 55 firsthand information episodes" width="640" height="427" loading="lazy">
       </a>
     </div>
     <div class="hz-paper-info">
@@ -73,18 +73,19 @@ My research sits at the intersection of human–computer interaction, informatio
       <div class="hz-paper-authors"><strong>Hong Zhan</strong></div>
       <div class="hz-paper-venue">Under review at PACM HCI (CSCW), 2026</div>
       <div class="hz-paper-links">
+        <a href="https://github.com/ivyhongzhan/university-policy-articulation-work/blob/main/paper.pdf" target="_blank" rel="noopener noreferrer">paper</a> /
         <a href="{{ '/research/masters/' | relative_url }}">project page</a> /
         <a href="https://github.com/ivyhongzhan/university-policy-articulation-work" target="_blank" rel="noopener noreferrer">materials</a> /
         <a href="https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit" target="_blank" rel="noopener noreferrer">analysis toolkit</a>
       </div>
-      <p class="hz-paper-desc">Draws on 15 ethics-approved Mandarin interviews at a UK university (55 first-hand information episodes and 13 cautionary accounts coded in NVivo with member checking) to separate source credibility, personal applicability, and actionability across Chinese-language social platforms, institutional documents, and peer networks.</p>
+      <p class="hz-paper-desc">Through 15 Mandarin interviews at a UK university (55 firsthand information episodes and 13 cautionary accounts coded in NVivo), this study shows how students separate source credibility, personal applicability, and knowing what to do next across Chinese social platforms, university documents, and peer networks.</p>
     </div>
   </article>
 
   <article class="hz-paper-row highlighted">
     <div class="hz-paper-media">
       <a href="{{ '/research/genai-trust/' | relative_url }}">
-        <img src="https://raw.githubusercontent.com/ivyhongzhan/genai-trust-reddit-analysis/main/figures/rq1_figure.png" alt="Pooled and community-specific distributions of trust and distrust across five technical Reddit communities" loading="lazy">
+        <img src="{{ '/assets/img/research/pooled-shares-thumb.png' | relative_url }}" alt="Pooled and community distributions of trust and distrust across five technical Reddit communities" width="640" height="747" loading="lazy">
       </a>
     </div>
     <div class="hz-paper-info">
@@ -93,30 +94,30 @@ My research sits at the intersection of human–computer interaction, informatio
       <div class="hz-paper-venue">Under review at Journal of Computational Social Science, 2026</div>
       <div class="hz-paper-links">
         <a href="{{ '/research/genai-trust/' | relative_url }}">project page</a> /
-        <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7671698" target="_blank" rel="noopener noreferrer">SSRN</a> /
+        <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7671698" target="_blank" rel="noopener noreferrer">preprint</a> /
         <a href="https://github.com/ivyhongzhan/genai-trust-reddit-analysis" target="_blank" rel="noopener noreferrer">code</a> /
-        <a href="https://zenodo.org/records/23666151" target="_blank" rel="noopener noreferrer">Zenodo</a>
+        <a href="https://zenodo.org/records/23666151" target="_blank" rel="noopener noreferrer">supplement</a>
       </div>
-      <p class="hz-paper-desc">Across 8,519 canonical-label records from five technical Reddit communities (with ChatGPTCoding contributing 62.6%), pooled shares nearly tie between <em>Neither</em> (41.7%) and <em>Trust</em> (40.0%), but this ordering reverses in two of five communities (+7.4 pp in programming to &minus;22.5 pp in compsci; Cram&eacute;r&rsquo;s <em>V</em> = 0.073). In the separate dimensions archive (<em>N</em> = 4,964), <em>Competence</em> leads at 70.6%.</p>
+      <p class="hz-paper-desc">Across 8,519 posts from five technical subreddits, <em>Neither</em> (41.7%) and <em>Trust</em> (40.0%) nearly tie when pooled because ChatGPTCoding accounts for 62.6% of the sample. Breaking the data out by community shows that <em>Trust</em> leads in programming and ChatGPTCoding while trailing by 12.2 to 22.5 percentage points in webdev, GitHub, and compsci.</p>
     </div>
   </article>
 
   <article class="hz-paper-row">
     <div class="hz-paper-media">
       <a href="{{ '/research/ai-trust-verification/' | relative_url }}">
-        <img src="{{ '/assets/img/research/ai-trust-verification-thumb.png' | relative_url }}" alt="AI Trust and Verification claim-by-claim review workspace" width="640" height="418" loading="lazy">
+        <img src="{{ '/assets/img/research/ai-trust-verification-thumb.png' | relative_url }}" alt="AI Trust and Verification review workspace" width="640" height="418" loading="lazy">
       </a>
     </div>
     <div class="hz-paper-info">
       <a class="hz-paper-title" href="{{ '/research/ai-trust-verification/' | relative_url }}">AI Trust &amp; Verification Workspace</a>
       <div class="hz-paper-authors"><strong>Hong Zhan</strong></div>
-      <div class="hz-paper-venue">Research Prototype &amp; Experimental Study Protocol, 2026</div>
+      <div class="hz-paper-venue">Research Prototype &amp; Study Protocol, 2026</div>
       <div class="hz-paper-links">
         <a href="{{ '/research/ai-trust-verification/' | relative_url }}">case study</a> /
         <a href="https://ivyhongzhan.github.io/ai-trust-verification/" target="_blank" rel="noopener noreferrer">live demo</a> /
         <a href="https://github.com/ivyhongzhan/ai-trust-verification" target="_blank" rel="noopener noreferrer">code</a>
       </div>
-      <p class="hz-paper-desc">A React and TypeScript workspace motivated by the Reddit audit findings in which users review AI-generated claims one at a time, track source limitations, and record reasons to trust and distrust separately before acting, paired with a randomized study protocol comparing structured review with free-form notes (data collection not yet started).</p>
+      <p class="hz-paper-desc">A React and TypeScript workspace built from the Reddit audit findings where people check AI answers one claim at a time, note source limits, and record reasons for trust and distrust separately, accompanied by a randomized study protocol comparing structured evidence review with plain notes.</p>
     </div>
   </article>
 
@@ -129,13 +130,13 @@ My research sits at the intersection of human–computer interaction, informatio
     <div class="hz-paper-info">
       <a class="hz-paper-title" href="{{ '/research/recruitment-system/' | relative_url }}">Screening Transparency and Human Review in Recruitment Systems</a>
       <div class="hz-paper-authors"><strong>Hong Zhan</strong></div>
-      <div class="hz-paper-venue">Undergraduate Research, Wuchang University of Technology, 2020–2021 (Rebuilt 2026)</div>
+      <div class="hz-paper-venue">Undergraduate Research, Wuchang University of Technology, 2020 to 2021 (Rebuilt 2026)</div>
       <div class="hz-paper-links">
         <a href="{{ '/research/recruitment-system/' | relative_url }}">case study</a> /
         <a href="{{ '/assets/recruitment-demo.html' | relative_url }}">live demo</a> /
         <a href="https://github.com/ivyhongzhan/recruitment-management-system" target="_blank" rel="noopener noreferrer">code</a>
       </div>
-      <p class="hz-paper-desc">Designed a candidate-review interface with explicit screening criteria and missing-field indicators, tested in think-aloud usability sessions (<em>N</em> = 8) whether structured cues help reviewers catch missing information and rule-matching errors, and implemented the six-stage workflow in Spring Boot and MySQL with automated tests.</p>
+      <p class="hz-paper-desc">Designed an application review interface showing screening criteria and missing fields, ran usability sessions with eight reviewers talking through their decisions to see where errors slipped past, and built the workflow across six hiring stages in Spring Boot and MySQL with automated tests.</p>
     </div>
   </article>
 </section>
@@ -144,8 +145,8 @@ My research sits at the intersection of human–computer interaction, informatio
 
 **[University of York](https://www.york.ac.uk/), United Kingdom**
 
-MSc in Social Media and Management (with Merit) · 2022–2023
+MSc in Social Media and Management (with Merit) · 2022 to 2023
 
 **[Wuchang University of Technology](https://www.wut.edu.cn/), China**
 
-BEng in Computer Science and Technology · 2017–2021
+BEng in Computer Science and Technology · 2017 to 2021

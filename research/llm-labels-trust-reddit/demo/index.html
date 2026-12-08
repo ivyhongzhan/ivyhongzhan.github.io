@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interactive Audit Demo — AI Trust Discourse on Reddit | Hong Zhan</title>
+  <title>Interactive Audit Demo · AI Trust Discourse on Reddit | Hong Zhan</title>
   <style>
     :root {
       --bg: #fafaf8;
@@ -286,18 +286,18 @@
   <header>
     <div class="container">
       <div class="kicker">Interactive Audit Companion · Hong Zhan (2026)</div>
-      <h1>Auditing LLM-Based Measures of AI Trust Across Reddit Communities</h1>
+      <h1>Auditing LLM Measures of AI Trust Across Reddit Communities</h1>
       <p class="subtitle">
-        Interactive explorer for the verified outputs of two companion studies on the public Reddit generative-AI trust archive
-        (230,567 valid posts across 39 subreddits; seven OpenAI configurations; 2,633 matched human validation records; and a prespecified five-subreddit re-analysis of 8,519 records).
+        Interactive explorer for two companion studies on the public Reddit generative AI trust archive
+        (230,567 posts across 39 subreddits, seven OpenAI configurations, 2,633 matched human validation records, and a five subreddit analysis of 8,519 posts).
       </p>
       <div class="links-row">
         <a href="https://github.com/ivyhongzhan/llm-labels-trust-reddit/blob/main/paper.pdf" target="_blank">CSCW Paper (PDF)</a>
         <a href="https://github.com/ivyhongzhan/llm-labels-trust-reddit" target="_blank">CSCW Code</a>
         <a href="https://doi.org/10.5281/zenodo.24649333" target="_blank">CSCW Zenodo</a>
-        <a href="https://github.com/ivyhongzhan/genai-trust-reddit-analysis/blob/main/paper.pdf" target="_blank">JCSS Paper (PDF)</a>
+        <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7671698" target="_blank">JCSS Preprint</a>
         <a href="https://github.com/ivyhongzhan/genai-trust-reddit-analysis" target="_blank">JCSS Code</a>
-        <a href="https://doi.org/10.5281/zenodo.23653961" target="_blank">JCSS Zenodo</a>
+        <a href="https://zenodo.org/records/23666151" target="_blank">JCSS Zenodo</a>
       </div>
     </div>
   </header>
@@ -306,19 +306,19 @@
     <div class="summary-strip">
       <div class="stat-card">
         <div class="stat-num">28 / 29</div>
-        <div class="stat-label">Eligible subreddits where Competence ranks #1 across all 7 LLM fields</div>
+        <div class="stat-label">Eligible subreddits where Competence ranks first across all 7 LLM fields</div>
       </div>
       <div class="stat-card">
         <div class="stat-num">42.8%</div>
-        <div class="stat-label">Of 3,766 pairwise community comparisons that reverse sign (FULL; 41.5% STRICT)</div>
+        <div class="stat-label">Of 3,766 pairwise community comparisons that flip sign (FULL; 41.5% STRICT)</div>
       </div>
       <div class="stat-card">
         <div class="stat-num">8.7% / 41.6%</div>
-        <div class="stat-label">Stage 1 human disagreement: non-Neither excluded vs. Neither admitted</div>
+        <div class="stat-label">Stage 1 human disagreement: relevant posts excluded vs. Neither posts admitted</div>
       </div>
       <div class="stat-card">
         <div class="stat-num">+4.7 → +16.4 pp</div>
-        <div class="stat-label">Trust-minus-Distrust gap: record-weighted vs. equal community weighting</div>
+        <div class="stat-label">Trust minus Distrust gap: weighted by post vs. equal weight per community</div>
       </div>
     </div>
 
@@ -326,16 +326,16 @@
       <button class="tab-btn active" data-tab="reversals">1. Community Reversals (CSCW)</button>
       <button class="tab-btn" data-tab="human">2. Human Validation Gate (CSCW)</button>
       <button class="tab-btn" data-tab="aggregation">3. Weighting &amp; Pooled Reversals (CSCW + JCSS)</button>
-      <button class="tab-btn" data-tab="procedure">4. Six-Step Audit Procedure</button>
+      <button class="tab-btn" data-tab="procedure">4. Audit Procedure</button>
     </div>
 
     <!-- TAB 1 -->
     <section id="tab-reversals" class="panel active">
       <div class="card">
-        <h2>Named-Pair Reversal Explorer Across All 7 OpenAI Configurations</h2>
+        <h2>Pairwise Reversal Explorer Across All 7 OpenAI Configurations</h2>
         <p class="note">
-          Holding the exact same Reddit posts fixed, switching the archived Stage 2 OpenAI output field flips which community has the higher label share.
-          Select a named case from Supplementary Table S17 and toggle between FULL and STRICT parsing.
+          On the same Reddit posts, switching the Stage 2 OpenAI output field changes which community has the higher label share.
+          Choose a pair from Supplementary Table S17 and switch between FULL and STRICT parsing.
         </p>
         <div class="controls">
           <div>
@@ -354,7 +354,7 @@
       <div class="card">
         <h2>Pairwise Reversal Rates Across All 13 Dimensions (Table S7)</h2>
         <p class="note">
-          Each row summarizes common-eligible community pairs. Column B counts pairs with a positive difference in at least one field and a negative difference in at least one other field.
+          Each row summarizes eligible community pairs. Column B counts pairs with a positive difference under at least one field and a negative difference under at least one other field.
         </p>
         <div style="overflow-x:auto;">
           <table>
@@ -379,8 +379,8 @@
       <div class="card">
         <h2>Stage 1 LLM Classification vs. Matched Human Validation (N = 2,633)</h2>
         <p class="note">
-          Cross-tabulation from Supplementary Table S10 linking released Stage 1 classifications with matched human annotations by record ID.
-          Downstream Stage 2 models only see records that pass Stage 1 (non-Neither).
+          Comparison from Supplementary Table S10 linking released Stage 1 classifications with matched human annotations by record ID.
+          Stage 2 models only receive posts that pass Stage 1 (Trust, Distrust, or Both).
         </p>
         <div style="overflow-x:auto;">
           <table>
@@ -398,7 +398,7 @@
           </table>
         </div>
         <div class="callout">
-          <strong>Two-sided gating error:</strong> Among 1,921 human-labeled Trust/Distrust/Both records, Stage 1 labeled <strong>167 (8.7%)</strong> as Neither, excluding them before Stage 2 begins (146/1,817 at a three-vote threshold). Conversely, among 385 human-labeled Neither records, Stage 1 admitted <strong>160 (41.6%)</strong> into Stage 2.
+          <strong>Disagreement in both directions:</strong> Among 1,921 posts coded by humans as Trust, Distrust, or Both, Stage 1 labeled <strong>167 (8.7%)</strong> as Neither and dropped them before Stage 2 (146 of 1,817 under a three vote threshold). Among 385 posts coded by humans as Neither, Stage 1 passed <strong>160 (41.6%)</strong> into Stage 2.
         </div>
       </div>
     </section>
@@ -406,10 +406,10 @@
     <!-- TAB 3 -->
     <section id="tab-aggregation" class="panel">
       <div class="card">
-        <h2>Prespecified Five Technical Subreddits: Pooled vs. Stratified Shares (JCSS, N = 8,519)</h2>
+        <h2>Five Technical Subreddits: Pooled vs. Community Shares (JCSS, N = 8,519)</h2>
         <p class="note">
-          When pooled across the five technical communities, Neither (41.7%) and Trust (40.0%) nearly tie (margin −1.7 pp; Cramér's V = 0.073).
-          Stratifying by community shows Trust leads in two subreddits and trails by 12.2 to 22.5 percentage points in three.
+          Pooled across the five technical subreddits, Neither (41.7%) and Trust (40.0%) nearly tie (difference −1.7 pp; Cramér's V = 0.073).
+          Viewed by community, Trust leads in two subreddits and trails by 12.2 to 22.5 percentage points in three.
         </p>
         <div style="overflow-x:auto;">
           <table>
@@ -431,10 +431,10 @@
       </div>
 
       <div class="card">
-        <h2>39-Community Weighting Effect (CSCW, N = 230,567)</h2>
+        <h2>Weighting Across 39 Communities (CSCW, N = 230,567)</h2>
         <p class="note">
-          Because high-volume subreddits dominate record-level pools, weighting communities equally shifts the Trust-minus-Distrust gap from +4.67 pp to +16.38 pp.
-          Toggle sorting to inspect volume vs. Trust-minus-Distrust gap across the 39 in-scope communities (Table S2).
+          Because a few large subreddits dominate total post counts, weighting each community equally shifts the Trust minus Distrust gap from +4.67 pp to +16.38 pp.
+          Switch the sort order to compare post volume and the Trust minus Distrust gap across all 39 communities (Table S2).
         </p>
         <div class="controls">
           <label>Sort 39 communities by:</label>
@@ -463,18 +463,17 @@
     <!-- TAB 4 -->
     <section id="tab-procedure" class="panel">
       <div class="card">
-        <h2>Six-Step Audit Procedure for LLM-Assisted Content Analysis</h2>
+        <h2>Audit Procedure for LLM Content Analysis</h2>
         <p class="note">
           Summarized from Table 4 of <em>How LLM Labels Change Comparisons of Trust Discourse Across Reddit Communities</em>.
-          Intended for researchers reusing staged LLM annotation archives prior to substantive interpretation.
         </p>
         <ol class="steps">
-          <li><strong>Scope verification:</strong> State exact archive boundaries, included communities, and conditional denominators so label shares are not read as population attitudes.</li>
-          <li><strong>Cross-stage ID alignment:</strong> Link Stage 1 classifications, Stage 2 multi-model outputs, and matched human validation records by ID to quantify upstream exclusions and admissions.</li>
-          <li><strong>Parsing-state diagnostics:</strong> Compare FULL vs. STRICT parsing retention and check whether filtering malformed outputs changes substantive comparisons.</li>
-          <li><strong>Dual-estimand weighting:</strong> Report both record-weighted and equally weighted community estimands whenever a few communities dominate post volume.</li>
-          <li><strong>Directional and bidirectional reversal testing:</strong> Test pairwise community comparisons across all available model/prompt configurations (and non-nano subsets) for sign flips and ≥5 pp opposing swings.</li>
-          <li><strong>Stability reporting:</strong> Separate stable within-community leaders from configuration-sensitive between-community rankings; report the cross-field range whenever a comparison changes sign.</li>
+          <li><strong>Archive scope:</strong> Check included communities, record counts, and conditional denominators against published documentation.</li>
+          <li><strong>Stage linkage:</strong> Join Stage 1 classifications, Stage 2 outputs, and human validation records by ID to measure exclusions and false admissions.</li>
+          <li><strong>Parsing retention:</strong> Compare FULL and STRICT parsing samples to test whether dropping malformed outputs alters community comparisons.</li>
+          <li><strong>Aggregation weights:</strong> Report both post weighted and community weighted estimates when community sizes are skewed.</li>
+          <li><strong>Reversal checks:</strong> Test pairwise community comparisons across all model and prompt fields for sign reversals.</li>
+          <li><strong>Range reporting:</strong> Distinguish stable rankings within communities from rankings across communities that shift across fields, and report the range across fields when comparisons flip sign.</li>
         </ol>
       </div>
     </section>

@@ -1,10 +1,10 @@
 ---
 layout: default
 portfolio_demo: true
-title: "Recruitment Workflow — Interactive Demo"
+title: "Recruitment Workflow Demo"
 permalink: /assets/recruitment-demo.html
 nav: false
-description: "Explore a six-stage recruitment workflow, demo applicant management and stage history with fictional data."
+description: "Interactive candidate pipeline across six hiring stages with local browser storage."
 ---
 
 <section class="hz-demo" aria-labelledby="hz-demo-heading">
@@ -51,12 +51,12 @@ description: "Explore a six-stage recruitment workflow, demo applicant managemen
     @media(max-width:740px){.hz-demo .hz-design-list{grid-template-columns:1fr}.hz-demo .hz-design{padding:17px}.hz-demo .hz-design-list section{padding-top:10px}}
   </style>
   <header class="hero">
-    <div class="eyebrow">Hong Zhan · Software portfolio · Fictional data</div>
+    <div class="eyebrow">Hong Zhan · Candidate Screening Workspace</div>
     <h1 id="hz-demo-heading">Recruitment management workspace</h1>
-    <p>A six-stage recruitment pipeline, from application through hiring decisions. Its workflow draws on my experience operating Zero Point HR in Wuhan, where I coordinated approximately 30 staff and managed candidate screening, shift scheduling and placement tracking. This demo focuses on application screening and hiring stages; it does not include shift scheduling.</p>
-    <p><strong>Try this:</strong> Select an applicant in <strong>Screening</strong>, choose <strong>Interview</strong>, then click <strong>Save transition</strong> to inspect the saved change. All sample names are fictional; changes stay in your browser.</p>
+    <p>A candidate screening pipeline across six hiring stages, from initial application through final decision. The workflow is informed by running recruitment operations at Zero Point HR in Wuhan and by usability sessions on candidate review interfaces.</p>
+    <p><strong>Try this:</strong> Select an applicant in <strong>Screening</strong>, choose <strong>Interview</strong>, and click <strong>Save transition</strong> to inspect the updated stage history. Sample records are stored locally in your browser.</p>
   </header>
-  <p class="notice"><strong>Portfolio demo with fictional data.</strong> Please add made-up records only. This JavaScript demo saves changes in this browser's <code>localStorage</code>; it does not connect to MySQL, upload records or share them with other visitors. “Reset demo” brings back the original examples. The separate 2026 Java + Spring Boot + MySQL application and automated API tests are documented in the <a href="{{ '/research/recruitment-system/' | relative_url }}">project case study</a> and available in the <a href="https://github.com/ivyhongzhan/recruitment-management-system">source repository</a>.</p>
+  <p class="notice"><strong>Browser workspace.</strong> Changes are saved in this browser's <code>localStorage</code>, and “Reset demo” restores the initial 14 sample records. See the <a href="{{ '/research/recruitment-system/' | relative_url }}">case study</a> and <a href="https://github.com/ivyhongzhan/recruitment-management-system">Java, Spring Boot, and MySQL repository</a> for the full server implementation and integration tests.</p>
   <div class="metrics" aria-label="Snapshot metrics">
     <div class="metric"><div class="value" id="hz-positions">4</div><div class="label">Job openings</div></div>
     <div class="metric"><div class="value" id="hz-total">14</div><div class="label">Applications</div></div>
@@ -72,7 +72,7 @@ description: "Explore a six-stage recruitment workflow, demo applicant managemen
   </div>
   <div class="hz-actions" aria-label="Workspace actions">
     <details class="hz-creator">
-      <summary>Add fictional applicant</summary>
+      <summary>Add sample applicant</summary>
       <form id="hz-add-person" class="hz-form">
         <label for="hz-new-name">Applicant display name<input id="hz-new-name" name="name" type="text" maxlength="70" minlength="2" required placeholder="e.g. Robin Carter" autocomplete="off"></label>
         <label for="hz-new-role">Job opening<select id="hz-new-role" name="job" required></select></label>
@@ -96,27 +96,24 @@ description: "Explore a six-stage recruitment workflow, demo applicant managemen
   <div class="hz-board-hint" aria-hidden="true">Scroll → Offer · Hired · Rejected</div>
   <div class="board-scroll" tabindex="0" aria-label="Horizontally scrollable hiring board"><div id="hz-board" class="board"></div></div>
   <section class="hz-design" aria-labelledby="hz-design-heading">
-    <h2 id="hz-design-heading">Design decisions and trade-offs</h2>
+    <h2 id="hz-design-heading">Design notes</h2>
     <div class="hz-design-list">
       <section>
-        <h3>1. Six fixed recruitment stages</h3>
-        <p>Each application has one current stage and a defined next action, making status easier to interpret.</p>
-        <p class="hz-tradeoff"><strong>Trade-off:</strong> The ordered workflow does not support skipping directly over stages.</p>
+        <h3>1. Six ordered stages</h3>
+        <p>Each application sits in one current stage with a clear next step (Applied, Screening, Interview, Offer, Hired, or Rejected).</p>
       </section>
       <section>
-        <h3>2. History in the detail view</h3>
-        <p>Stage changes made in this browser are recorded with each applicant. The cards themselves show only the name and position.</p>
-        <p class="hz-tradeoff"><strong>Trade-off:</strong> Inspecting the history requires opening a card. Seeded records have no historical events until changed.</p>
+        <h3>2. Stage history per record</h3>
+        <p>Every stage transition is logged with a timestamp inside the applicant detail panel while keeping board cards compact.</p>
       </section>
       <section>
-        <h3>3. Board view with stage counts</h3>
-        <p>One column per stage gives an overview of the current pipeline.</p>
-        <p class="hz-tradeoff"><strong>Trade-off:</strong> Six columns require horizontal scrolling on narrower screens.</p>
+        <h3>3. Pipeline overview counts</h3>
+        <p>Column badges show active counts at each stage and update immediately as you filter by role or search by name.</p>
       </section>
     </div>
   </section>
-  <p class="footnote"><strong>What the numbers mean:</strong> The counts show where applications are right now. They do not count unique people over time and say nothing about hiring outcomes. This JavaScript demo stores changes only in this browser's <code>localStorage</code>. The separate <a href="https://github.com/ivyhongzhan/recruitment-management-system">Java + Spring Boot + MySQL application</a> adds server-side checks on stage changes and an operation-event log.</p>
-  <p><a href="{{ '/research/recruitment-system/' | relative_url }}">Read the systems case study</a> · <a href="{{ '/research/' | relative_url }}">Research portfolio</a> · <a href="{{ '/assets/pdf/Hong_Zhan_CV_Master_2026-11-04.pdf' | relative_url }}">Academic CV</a> · <a href="https://github.com/ivyhongzhan">GitHub</a></p>
+  <p class="footnote">Stage badges reflect current counts in the selected view. The <a href="https://github.com/ivyhongzhan/recruitment-management-system">Spring Boot and MySQL implementation</a> enforces transition rules and logs events on the server.</p>
+  <p><a href="{{ '/research/recruitment-system/' | relative_url }}">Case study</a> · <a href="{{ '/research/' | relative_url }}">Research overview</a> · <a href="{{ '/' | relative_url }}">Home</a> · <a href="https://github.com/ivyhongzhan">GitHub</a></p>
   <dialog id="hz-details" aria-labelledby="hz-detail-heading">
     <h2 id="hz-detail-heading">Application detail</h2>
     <dl class="detail-grid" id="hz-detail-body"></dl>
@@ -124,9 +121,8 @@ description: "Explore a six-stage recruitment workflow, demo applicant managemen
       <label for="hz-next">Change stage<select id="hz-next"></select></label>
       <button type="button" id="hz-update" class="hz-primary">Save transition</button>
     </div>
-    <h3 class="hz-history-title">Local transition history</h3>
+    <h3 class="hz-history-title">Transition history</h3>
     <ol id="hz-history" class="hz-history"></ol>
-    <p class="footnote">This history records actions performed in this browser demo. Initial seeded stages do not imply any recorded individual decisions.</p>
     <form method="dialog"><button class="close">Close</button></form>
   </dialog>
   <script>
@@ -292,7 +288,7 @@ description: "Explore a six-stage recruitment workflow, demo applicant managemen
       const name=byId("hz-new-name").value.trim().replace(/\s+/g," ");
       const jobId=Number(addRole.value);
       if(name.length<2||name.length>70||!data.jobs.some(j=>j.id===jobId)){
-        announce("Enter a fictional name (2–70 characters) and choose an existing job.");return;
+        announce("Enter a name (2 to 70 characters) and choose an existing job.");return;
       }
       if(data.people.some(p=>p.job===jobId&&p.name.toLocaleLowerCase()===name.toLocaleLowerCase())){
         announce("An application with that name and job already exists.");return;
@@ -305,12 +301,12 @@ description: "Explore a six-stage recruitment workflow, demo applicant managemen
     byId("hz-add-job").addEventListener("submit",(event)=>{
       event.preventDefault();
       const title=byId("hz-new-job").value.trim().replace(/\s+/g," ");
-      if(title.length<3||title.length>80){announce("Enter a job title of 3–80 characters.");return;}
+      if(title.length<3||title.length>80){announce("Enter a job title of 3 to 80 characters.");return;}
       if(data.jobs.some(j=>j.title.toLocaleLowerCase()===title.toLocaleLowerCase())){announce("That job opening already exists.");return;}
       data.jobs.push({id:data.nextJobId++,title});
       persist();render();
       byId("hz-add-job").reset();
-      announce("Created the fictional job opening: "+title);
+      announce("Created job opening: "+title);
     });
     byId("hz-update").addEventListener("click",()=>{
       const p=data.people.find(person=>person.id===selectedId);

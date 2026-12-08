@@ -32,12 +32,12 @@ async function go(page, url, label) {
     assert.equal((await page.locator("#hz-total").innerText()).trim(), "14");
     passed("Six-stage demo and seeded applicant count render");
     assert.equal(await page.locator(".post-header").count(), 0, "Duplicate title remains above demo");
-    await page.getByText("Design decisions and trade-offs").waitFor({timeout:10000});
+    await page.getByText("Design notes").waitFor({timeout:10000});
     const heroText = await page.locator(".hero").innerText();
     assert.match(heroText, /Zero Point HR/);
     assert.match(heroText, /Select an applicant in Screening/);
-    assert.match(await page.locator("footer").innerText(), /Fictional data, for portfolio demonstration only/);
-    passed("Hero, design rationale and demo-specific footer render");
+    assert.match(await page.locator("footer").innerText(), /Interactive sample workspace/);
+    passed("Hero, design notes and demo footer render");
     await page.screenshot({ path: resultsDir + "/desktop-demo.png", fullPage: true });
 
     // Use a unique fictional identifier to make it impossible to confuse with real applicants.
@@ -87,29 +87,29 @@ async function go(page, url, label) {
     for (const [path, label, expected] of [
       ["/", "Research homepage", "How LLM Labels Change Comparisons"],
       ["/research/", "Research overview", "How LLM Labels Change Comparisons"],
-      ["/research/masters/", "MSc case study", "15 semi-structured interviews"],
+      ["/research/masters/", "MSc case study", "15 Mandarin interviews"],
       ["/research/recruitment-system/", "Systems case study", "Screening Transparency and Human Review in Recruitment Systems"]
     ]) {
       await go(mobile, base + path, label);
       await mobile.locator("#main-content").getByText(expected, { exact: false }).first().waitFor({ timeout: 12000 });
       if(path === "/research/masters/"){
-        assert.match(await mobile.locator("body").innerText(), /analyzed social-media posts/i);
-        passed("MSc case study aligns with CV social-media-post analysis");
+        assert.match(await mobile.locator("body").innerText(), /analyzed public social media posts/i);
+        passed("MSc case study aligns with CV social media analysis");
       }
       if(path === "/research/recruitment-system/"){
         const content = await mobile.locator("body").innerText();
         assert.match(content,/Spring Boot and MySQL/);
-        assert.match(content,/not connected to MySQL/i);
+        assert.match(content,/localStorage/i);
         passed("2021 and 2026 engineering stacks are clearly distinguished");
       }
     }
     await go(mobile, base + "/", "Research homepage mobile reread");
     const rows = mobile.locator(".hz-paper-row");
-    assert.equal(await rows.count(), 4);
+    assert.equal(await rows.count(), 5);
     const homeDemoHref = await mobile.locator(".hz-paper-row a").filter({ hasText: "live demo" }).last().getAttribute("href");
     assert.ok(homeDemoHref && homeDemoHref.endsWith("/assets/recruitment-demo.html"), "Homepage demo link incorrect: " + homeDemoHref);
     await mobile.screenshot({ path: resultsDir + "/mobile-home.png", fullPage: true });
-    passed("Four research/project rows and recruitment demo link are present on live homepage");
+    passed("Five research/project rows and recruitment demo link are present on live homepage");
 
     // Verify the current homepage itself, not only the recruitment demo.
     const desktopHome = await context.newPage();
@@ -117,7 +117,7 @@ async function go(page, url, label) {
     await desktopHome.setViewportSize({ width: 1440, height: 900 });
     await go(desktopHome, base + "/", "Desktop academic homepage");
     const desktopRows = desktopHome.locator(".hz-paper-row");
-    assert.equal(await desktopRows.count(), 4);
+    assert.equal(await desktopRows.count(), 5);
     const desktopGeometry = await desktopRows.evaluateAll((items) => items.map((row) => {
       const r = row.getBoundingClientRect();
       const media = row.querySelector(".hz-paper-media").getBoundingClientRect();
@@ -136,11 +136,11 @@ async function go(page, url, label) {
     }));
     assert.ok(desktopOverflow.content <= desktopOverflow.viewport + 2, "Desktop overflow: " + JSON.stringify(desktopOverflow));
     await desktopHome.screenshot({ path: resultsDir + "/desktop-home.png", fullPage: true });
-    passed("Desktop: four left-thumbnail right-text research rows, no horizontal overflow");
+    passed("Desktop: five left-thumbnail right-text research rows, no horizontal overflow");
 
     const dropdown = desktopHome.locator(".site-navigation-dropdown");
     await dropdown.locator("summary").click();
-    assert.equal(await dropdown.locator(".site-navigation-dropdown-menu a").count(), 4);
+    assert.equal(await dropdown.locator(".site-navigation-dropdown-menu a").count(), 5);
     assert.ok(await dropdown.locator(".site-navigation-dropdown-menu").isVisible());
     await desktopHome.keyboard.press("Escape");
     assert.equal(await dropdown.getAttribute("open"), null, "Escape should close dropdown");
@@ -150,13 +150,13 @@ async function go(page, url, label) {
     await desktopHome.locator("h1").first().click();
     assert.equal(await dropdown.getAttribute("open"), null, "Outside click should close dropdown");
     passed("Projects dropdown opens with click/keyboard and closes with Escape/outside click");
-    for (const route of ["/research/llm-labels-trust-reddit/demo/", "/research/masters/", "/research/ai-trust-verification/", "/research/recruitment-system/"]) {
+    for (const route of ["/research/llm-labels-trust-reddit/demo/", "/research/masters/", "/research/genai-trust/", "/research/ai-trust-verification/", "/research/recruitment-system/"]) {
       await dropdown.locator("summary").click();
       await dropdown.locator('a[href$="' + route + '"]').click();
       assert.equal(new URL(desktopHome.url()).pathname, route, "Project link must navigate to its own page");
       await go(desktopHome, base + "/", "Return from " + route);
     }
-    passed("All four project navigation links open distinct detail pages");
+    passed("All five project navigation links open distinct detail pages");
     await desktopHome.close();
 
     await go(mobile, base + "/", "Mobile homepage layout verification");
@@ -165,7 +165,7 @@ async function go(page, url, label) {
       const r = card.getBoundingClientRect();
       return { x: r.x, y: r.y, width: r.width, height: r.height };
     }));
-    assert.equal(mobileGeometry.length, 4);
+    assert.equal(mobileGeometry.length, 5);
     assert.ok(mobileGeometry.every((item) => Math.abs(item.x - mobileGeometry[0].x) < 2), "Mobile rows should use one aligned column");
     for (let i = 1; i < mobileGeometry.length; i++) {
       assert.ok(mobileGeometry[i - 1].y + mobileGeometry[i - 1].height <= mobileGeometry[i].y + 1, "Mobile rows should be stacked without overlap");

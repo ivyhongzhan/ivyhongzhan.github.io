@@ -1,38 +1,24 @@
 # Hong (Ivy) Zhan
 
-**Human–AI Interaction · Information Science & Systems · Computational Social Science**
+**Human Computer Interaction · Information Science · Computational Social Science**
 
-I study how people interact with digital technologies, navigate information, and express trust in AI. Across separate projects, I have used **qualitative and quantitative research methods**, including interviews, thematic analysis, and descriptive computational analysis, alongside human-centered software design.
+Academic website: [https://ivyhongzhan.github.io/](https://ivyhongzhan.github.io/)
 
-## Featured Research
+I study how people evaluate online information and generative AI, and how researchers can measure those behaviors reliably at scale. My work combines computational text analysis, qualitative interviews, and interactive system design.
 
-**[Beyond the Aggregate: Trust and Distrust in Generative AI Across Technical Reddit Communities and Time](https://github.com/ivyhongzhan/genai-trust-reddit-analysis)** (2026)<br>
-_Sole-author research · Manuscript under review at PACM HCI (CSCW)_
+## Research & Projects
 
-Across 8,519 valid trust/distrust classifications from five technical Reddit communities, _Neither_ led the pooled archive (41.7%), whereas _Trust_ led ChatGPTCoding (43.1%) and programming (46.2%). I report these community patterns alongside pooled summaries so readers can see what aggregation leaves out. The [public reproduction audit](https://github.com/ivyhongzhan/genai-trust-reddit-analysis/blob/main/docs/PUBLIC_REPRODUCTION_AUDIT_20261105.md) documents the regenerated results and their limits.
-
-[SSRN Preprint](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7671698) · **[Code & Reproducibility](https://github.com/ivyhongzhan/genai-trust-reddit-analysis)** · [Public Reproduction Guide](https://github.com/ivyhongzhan/genai-trust-reddit-analysis/blob/main/docs/PUBLIC_REPRODUCTION.md) · [Zenodo Archived Artifacts (v3)](https://doi.org/10.5281/zenodo.23666151) · [Research Page](https://ivyhongzhan.github.io/Ivyhongzhan/research/)
-
-## Selected Research & Systems Work
-
-### Making University Policies Actionable Through Collaborative Articulation Work Among Chinese International Students (2026)
-
-_Sole-author research · Manuscript under review at PACM HCI (CSCW)_
-
-**Methods & evidence:** Designed and conducted 15 semi-structured interviews with Chinese students at a UK university (2023); coded transcripts in NVivo, analyzed social-media posts as contextual background, and constructed an episode matrix of **55 first-hand information episodes** and **13 secondhand cautionary accounts**. Raw recordings and full Mandarin transcripts remain private under ethics approval.
-
-[Project page](https://ivyhongzhan.github.io/research/masters/) · [Supplementary replication package (S1–S5 matrices)](https://github.com/ivyhongzhan/university-policy-articulation-work) · [Python validation toolkit](https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit)
-
-### Recruitment Management System — BEng Topic (2021), Software Implementation (2026)
-
-**Original capstone (2021):** Designed and implemented a Spring Boot/MySQL recruitment system, conducted think-aloud usability testing with 8 participants, and used the findings to revise the interface.
-
-**2026 reconstruction:** Rebuilt the workflow using Java and Spring Boot, drawing on my recruitment operations experience.
-
-**Engineering:** Java 21, Spring Boot, Spring Data JPA and MySQL 8.4; six-stage pipeline, validated transitions, persistence and operation-event history. The public JavaScript demo uses fictional data and browser-local storage; it is not connected to MySQL.
-
-[Systems case study](https://ivyhongzhan.github.io/Ivyhongzhan/research/recruitment-system/) · [Java/MySQL source & tests](https://github.com/ivyhongzhan/recruitment-management-system) · [Interactive synthetic-data demo](https://ivyhongzhan.github.io/Ivyhongzhan/assets/recruitment-demo.html)
+- **How LLM Labels Change Comparisons of Trust Discourse Across Reddit Communities** (Under review at _PACM HCI / CSCW_)  
+  [Paper (PDF)](https://ivyhongzhan.github.io/assets/pdf/llm-labels-trust-reddit.pdf) · [Interactive Demo](https://ivyhongzhan.github.io/research/llm-labels-trust-reddit/demo/) · [Code](https://github.com/ivyhongzhan/llm-labels-trust-reddit) · [Supplement](https://doi.org/10.5281/zenodo.24649333)
+- **Making University Policies Actionable Through Collaborative Articulation Work Among Chinese International Students** (Under review at _PACM HCI / CSCW_)  
+  [Paper (PDF)](https://github.com/ivyhongzhan/university-policy-articulation-work/blob/main/paper.pdf) · [Project Page](https://ivyhongzhan.github.io/research/masters/) · [Materials](https://github.com/ivyhongzhan/university-policy-articulation-work) · [Analysis Toolkit](https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit)
+- **Pooled Shares Mask Community Reversals in AI Trust Discourse on Reddit** (Under review at _Journal of Computational Social Science_)  
+  [Project Page](https://ivyhongzhan.github.io/research/genai-trust/) · [SSRN Preprint](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7671698) · [Code](https://github.com/ivyhongzhan/genai-trust-reddit-analysis) · [Supplement](https://zenodo.org/records/23666151)
+- **AI Trust & Verification Workspace**  
+  [Case Study](https://ivyhongzhan.github.io/research/ai-trust-verification/) · [Live Demo](https://ivyhongzhan.github.io/ai-trust-verification/) · [Code](https://github.com/ivyhongzhan/ai-trust-verification)
+- **Screening Transparency and Human Review in Recruitment Systems**  
+  [Case Study](https://ivyhongzhan.github.io/research/recruitment-system/) · [Live Demo](https://ivyhongzhan.github.io/assets/recruitment-demo.html) · [Code](https://github.com/ivyhongzhan/recruitment-management-system)
 
 ## Contact
 
-[Email](mailto:hz2030@alumni.york.ac.uk) · [Academic Website](https://ivyhongzhan.github.io/Ivyhongzhan/) · [ORCID](https://orcid.org/0009-0002-1862-0913) · [LinkedIn](https://www.linkedin.com/in/ivyhongzhan/)
+[Email](mailto:hz2030@alumni.york.ac.uk) · [Website](https://ivyhongzhan.github.io/) · [GitHub](https://github.com/ivyhongzhan) · [LinkedIn](https://www.linkedin.com/in/ivyhongzhan/) · [ORCID](https://orcid.org/0009-0002-1862-0913)
