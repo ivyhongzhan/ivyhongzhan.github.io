@@ -26,6 +26,16 @@ Based on **15 ethics-approved Mandarin interviews** at a UK university, I coded 
 
 ---
 
+## Pooled Shares Mask Community Reversals in AI Trust Discourse on Reddit
+
+**Sole-author manuscript · Under review at Journal of Computational Social Science, 2026**
+
+Analyzes **8,519 canonical-label classification records** and **4,964 dimension records** separately across five technical Reddit communities and calendar half-years (`2023-H1`–`2025-H1`). While pooled shares nearly tie between *Neither* (**41.7%**) and *Trust* (**40.0%**) with ChatGPTCoding contributing **62.6%** (`5,332/8,519`), community stratification reverses this ordering in two of five communities (**+7.4 pp** in programming to **−22.5 pp** in compsci; Cramér's *V* = 0.073), and *Competence* leads the separate dimensions archive at **70.6%**.
+
+[Project page]({{ '/research/genai-trust/' | relative_url }}) · [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7671698) · [Code](https://github.com/ivyhongzhan/genai-trust-reddit-analysis) · [Zenodo](https://zenodo.org/records/23666151)
+
+---
+
 ## AI Trust & Verification Workspace
 
 **Independent Research · Prototype & Experimental Study Protocol, 2026**

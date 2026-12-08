@@ -81,6 +81,26 @@ My research sits at the intersection of human–computer interaction, informatio
     </div>
   </article>
 
+  <article class="hz-paper-row highlighted">
+    <div class="hz-paper-media">
+      <a href="{{ '/research/genai-trust/' | relative_url }}">
+        <img src="https://raw.githubusercontent.com/ivyhongzhan/genai-trust-reddit-analysis/main/figures/rq1_figure.png" alt="Pooled and community-specific distributions of trust and distrust across five technical Reddit communities" loading="lazy">
+      </a>
+    </div>
+    <div class="hz-paper-info">
+      <a class="hz-paper-title" href="{{ '/research/genai-trust/' | relative_url }}">Pooled Shares Mask Community Reversals in AI Trust Discourse on Reddit</a>
+      <div class="hz-paper-authors"><strong>Hong Zhan</strong></div>
+      <div class="hz-paper-venue">Under review at Journal of Computational Social Science, 2026</div>
+      <div class="hz-paper-links">
+        <a href="{{ '/research/genai-trust/' | relative_url }}">project page</a> /
+        <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7671698" target="_blank" rel="noopener noreferrer">SSRN</a> /
+        <a href="https://github.com/ivyhongzhan/genai-trust-reddit-analysis" target="_blank" rel="noopener noreferrer">code</a> /
+        <a href="https://zenodo.org/records/23666151" target="_blank" rel="noopener noreferrer">Zenodo</a>
+      </div>
+      <p class="hz-paper-desc">Across 8,519 canonical-label records from five technical Reddit communities (with ChatGPTCoding contributing 62.6%), pooled shares nearly tie between <em>Neither</em> (41.7%) and <em>Trust</em> (40.0%), but this ordering reverses in two of five communities (+7.4 pp in programming to &minus;22.5 pp in compsci; Cram&eacute;r&rsquo;s <em>V</em> = 0.073). In the separate dimensions archive (<em>N</em> = 4,964), <em>Competence</em> leads at 70.6%.</p>
+    </div>
+  </article>
+
   <article class="hz-paper-row">
     <div class="hz-paper-media">
       <a href="{{ '/research/ai-trust-verification/' | relative_url }}">

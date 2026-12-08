@@ -3,15 +3,13 @@ layout: page
 title: "Generative AI Trust and Distrust"
 permalink: /research/genai-trust/
 nav: false
-description: "Beyond the Aggregate: Trust and Distrust in Generative AI Across Technical Reddit Communities and Time."
+description: "Pooled Shares Mask Community Reversals in AI Trust Discourse on Reddit."
 ---
 
-## Beyond the Aggregate
+## Pooled Shares Mask Community Reversals in AI Trust Discourse on Reddit
 
-_Trust and Distrust in Generative AI Across Technical Reddit Communities and Time_
-
-**Sole-author research · 2026**<br>
-_Under review at PACM HCI (CSCW)_
+**Sole-author research · Feb 2026 – Nov 2026**<br>
+_Under review at Journal of Computational Social Science_
 
 ## Research question
 
@@ -27,7 +25,7 @@ For dimensions, I used the same released model-output field throughout: `Output_
 
 ## Main findings
 
-- **The pooled leading label does not lead in every community.** _Neither_ accounts for **41.7%** of pooled classifications, compared with **40.0%** for _Trust_. _Trust_ leads in ChatGPTCoding (**43.1%**) and programming (**46.2%**); _Neither_ leads in webdev, GitHub, and compsci.
+- **The pooled leading label reverses in two of the five communities.** _Neither_ accounts for **41.7%** of pooled classifications, compared with **40.0%** for _Trust_, with ChatGPTCoding alone contributing **5,332 of 8,519 records (62.6%)**. _Trust_ leads in programming (**46.2%**, +7.4 pp) and ChatGPTCoding (**43.1%**, +5.4 pp), whereas _Neither_ leads in webdev (**50.4%**, −18.1 pp), GitHub (**47.6%**, −12.2 pp), and compsci (**53.0%**, −22.5 pp); Cramér’s _V_ = 0.073.
 - **Several dimension indicators occur frequently.** In the separate dimensions archive, Competence appears in **70.6%** of records, Reliability in **49.4%**, and Familiarity in **45.2%**. Indicators can co-occur within a record.
 - **Community and time views reveal differences in composition and coverage.** A pooled percentage alone does not show these distributions or the sparse and unavailable half-years.
 
