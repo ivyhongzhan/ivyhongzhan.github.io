@@ -33,9 +33,9 @@ _Sole-author manuscript under review at PACM HCI (CSCW)_
 
 To protect participant confidentiality under institutional ethics approval, raw recordings, full Mandarin transcripts, verbatim group-chat records, and institution-identifying markers remain private.
 
+- **[Manuscript PDF (`paper.pdf`)](https://github.com/ivyhongzhan/university-policy-articulation-work/blob/main/paper.pdf)** — Unblinded working paper formatted for *PACM HCI (CSCW)*.
+- **[Zenodo Archival Record (`10.5281/zenodo.24977012`)](https://doi.org/10.5281/zenodo.24977012)** — Permanent Open Access archival snapshot of the supplementary replication package ([All-version DOI](https://doi.org/10.5281/zenodo.24977011)).
 - **[Supplementary Replication Package (`university-policy-articulation-work`)](https://github.com/ivyhongzhan/university-policy-articulation-work)** — De-identified bilingual interview guide (`S1`), 15-participant overview (`S2`), three-family NVivo coding framework (`S3`), 55 first-hand information episodes matrix (`S4`), 13 secondhand cautionary accounts matrix (`S5`), and a zero-dependency Python verification script (`verify_package.py`).
 - **[Python Codebook & Episode Matrix Validation Toolkit (`msc-qualitative-analysis-toolkit`)](https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit)** — Standard-library Python utility with unit tests and CI that validates structured codebooks and episode coding exports (illustrated with synthetic annotations modeled on `Source_Allocation`, `Repair_Work`, and `Peer_Articulation`).
-
-_Note: The manuscript PDF is currently undergoing final revision and will be posted once updated._
 
 [Back to home]({{ '/' | relative_url }}) · [Research overview]({{ '/research/' | relative_url }}) · [LLM Annotation Audit Demo]({{ '/research/llm-labels-trust-reddit/demo/' | relative_url }})
