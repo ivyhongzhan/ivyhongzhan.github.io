@@ -1,38 +1,13 @@
+{% unless page.permalink == '/' %}
 <header class="site-header">
   <nav class="site-navigation" aria-label="Primary navigation">
-    <div class="site-navigation-inner">
+    <div class="site-navigation-inner" style="justify-content:flex-start">
       <ul class="site-navigation-links">
         <li>
-          <a href="{{ '/' | relative_url }}" {% if page.permalink == '/' %}aria-current="page"{% endif %}>About</a>
-        </li>
-        <li>
-          <details class="site-navigation-dropdown">
-            <summary>Research &amp; Projects</summary>
-            <ul class="site-navigation-dropdown-menu" aria-label="Research and project pages">
-              <li><a href="{{ '/research/llm-labels-trust-reddit/demo/' | relative_url }}">LLM Annotation Audit (Demo)</a></li>
-              <li><a href="{{ '/research/masters/' | relative_url }}" {% if page.permalink == '/research/masters/' %}aria-current="page"{% endif %}>University Policy Articulation Work</a></li>
-              <li><a href="{{ '/research/genai-trust/' | relative_url }}" {% if page.permalink == '/research/genai-trust/' %}aria-current="page"{% endif %}>Pooled Shares &amp; Community Reversals</a></li>
-              <li><a href="{{ '/research/ai-trust-verification/' | relative_url }}" {% if page.permalink == '/research/ai-trust-verification/' %}aria-current="page"{% endif %}>AI Trust &amp; Verification Workspace</a></li>
-              <li><a href="{{ '/research/recruitment-system/' | relative_url }}" {% if page.permalink == '/research/recruitment-system/' %}aria-current="page"{% endif %}>Screening Transparency in Recruitment</a></li>
-            </ul>
-          </details>
+          <a href="{{ '/' | relative_url }}">&larr; Hong (Ivy) Zhan</a>
         </li>
       </ul>
     </div>
   </nav>
 </header>
-<script>
-  (() => {
-    const menu = document.querySelector(".site-navigation-dropdown");
-    if (!menu) return;
-    document.addEventListener("click", (event) => {
-      if (menu.open && !menu.contains(event.target)) menu.open = false;
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && menu.open) {
-        menu.open = false;
-        menu.querySelector("summary").focus();
-      }
-    });
-  })();
-</script>
+{% endunless %}

@@ -138,25 +138,13 @@ async function go(page, url, label) {
     await desktopHome.screenshot({ path: resultsDir + "/desktop-home.png", fullPage: true });
     passed("Desktop: five left-thumbnail right-text research rows, no horizontal overflow");
 
-    const dropdown = desktopHome.locator(".site-navigation-dropdown");
-    await dropdown.locator("summary").click();
-    assert.equal(await dropdown.locator(".site-navigation-dropdown-menu a").count(), 5);
-    assert.ok(await dropdown.locator(".site-navigation-dropdown-menu").isVisible());
-    await desktopHome.keyboard.press("Escape");
-    assert.equal(await dropdown.getAttribute("open"), null, "Escape should close dropdown");
-    await dropdown.locator("summary").focus();
-    await desktopHome.keyboard.press("Enter");
-    assert.ok(await dropdown.locator(".site-navigation-dropdown-menu").isVisible(), "Keyboard Enter must open dropdown");
-    await desktopHome.locator("h1").first().click();
-    assert.equal(await dropdown.getAttribute("open"), null, "Outside click should close dropdown");
-    passed("Projects dropdown opens with click/keyboard and closes with Escape/outside click");
+    assert.equal(await desktopHome.locator(".site-header").count(), 0, "Homepage should have no top navigation bar");
     for (const route of ["/research/llm-labels-trust-reddit/demo/", "/research/masters/", "/research/genai-trust/", "/research/ai-trust-verification/", "/research/recruitment-system/"]) {
-      await dropdown.locator("summary").click();
-      await dropdown.locator('a[href$="' + route + '"]').click();
+      await desktopHome.locator('.hz-paper-row a[href$="' + route + '"]').first().click();
       assert.equal(new URL(desktopHome.url()).pathname, route, "Project link must navigate to its own page");
       await go(desktopHome, base + "/", "Return from " + route);
     }
-    passed("All five project navigation links open distinct detail pages");
+    passed("Homepage has clean headerless layout and all five project links open distinct pages");
     await desktopHome.close();
 
     await go(mobile, base + "/", "Mobile homepage layout verification");
@@ -175,12 +163,9 @@ async function go(page, url, label) {
       content: document.documentElement.scrollWidth
     }));
     assert.ok(mobileHomeWidth.content <= mobileHomeWidth.viewport + 2, "Mobile academic homepage overflows horizontally: " + JSON.stringify(mobileHomeWidth));
-    await mobile.locator(".site-navigation-dropdown summary").click();
-    const mobileMenu = await mobile.locator(".site-navigation-dropdown-menu").boundingBox();
-    assert.ok(mobileMenu && mobileMenu.x >= -1 && mobileMenu.x + mobileMenu.width <= 391, "Mobile Projects menu extends beyond viewport: " + JSON.stringify(mobileMenu));
-    await mobile.keyboard.press("Escape");
+    assert.equal(await mobile.locator(".site-header").count(), 0, "Mobile homepage should have no top navigation bar");
     await mobile.screenshot({ path: resultsDir + "/mobile-home-verified.png", fullPage: true });
-    passed("Mobile: single-column rows, no overlap or page overflow, dropdown fully visible");
+    passed("Mobile: single-column rows, no overlap or page overflow, clean headerless layout");
 
     await isolated.close();
 
