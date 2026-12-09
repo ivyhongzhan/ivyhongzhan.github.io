@@ -106,7 +106,7 @@ async function go(page, url, label) {
     await go(mobile, base + "/", "Research homepage mobile reread");
     const rows = mobile.locator(".hz-paper-row");
     assert.equal(await rows.count(), 5);
-    const homeDemoHref = await mobile.locator(".hz-paper-row a").filter({ hasText: "live demo" }).last().getAttribute("href");
+    const homeDemoHref = await mobile.locator(".hz-paper-row a").filter({ hasText: /^demo$/ }).last().getAttribute("href");
     assert.ok(homeDemoHref && homeDemoHref.endsWith("/assets/recruitment-demo.html"), "Homepage demo link incorrect: " + homeDemoHref);
     await mobile.screenshot({ path: resultsDir + "/mobile-home.png", fullPage: true });
     passed("Five research/project rows and recruitment demo link are present on live homepage");

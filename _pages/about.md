@@ -54,7 +54,7 @@ I work in human computer interaction, information science, and computational soc
       <div class="hz-paper-venue">Under review at PACM HCI (CSCW), 2026</div>
       <div class="hz-paper-links">
         <a href="{{ '/assets/pdf/llm-labels-trust-reddit.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">paper</a> /
-        <a href="{{ '/research/llm-labels-trust-reddit/demo/' | relative_url }}">interactive demo</a> /
+        <a href="{{ '/research/llm-labels-trust-reddit/demo/' | relative_url }}">demo</a> /
         <a href="https://github.com/ivyhongzhan/llm-labels-trust-reddit" target="_blank" rel="noopener noreferrer">code</a> /
         <a href="https://doi.org/10.5281/zenodo.24649333" target="_blank" rel="noopener noreferrer">supplement</a>
       </div>
@@ -73,10 +73,10 @@ I work in human computer interaction, information science, and computational soc
       <div class="hz-paper-authors"><strong>Hong Zhan</strong></div>
       <div class="hz-paper-venue">Under review at PACM HCI (CSCW), 2026</div>
       <div class="hz-paper-links">
-        <a href="https://github.com/ivyhongzhan/university-policy-articulation-work/blob/main/paper.pdf" target="_blank" rel="noopener noreferrer">paper</a> /
+        <a href="{{ '/assets/pdf/university-policy-articulation-work.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">paper</a> /
         <a href="{{ '/research/masters/' | relative_url }}">project page</a> /
-        <a href="https://github.com/ivyhongzhan/university-policy-articulation-work" target="_blank" rel="noopener noreferrer">materials</a> /
-        <a href="https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit" target="_blank" rel="noopener noreferrer">analysis toolkit</a>
+        <a href="https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit" target="_blank" rel="noopener noreferrer">code</a> /
+        <a href="https://github.com/ivyhongzhan/university-policy-articulation-work" target="_blank" rel="noopener noreferrer">supplement</a>
       </div>
       <p class="hz-paper-desc">Through 15 Mandarin interviews at a UK university (55 firsthand information episodes and 13 cautionary accounts coded in NVivo), this study shows how students separate source credibility, personal applicability, and knowing what to do next across Chinese social platforms, university documents, and peer networks.</p>
     </div>
@@ -93,8 +93,8 @@ I work in human computer interaction, information science, and computational soc
       <div class="hz-paper-authors"><strong>Hong Zhan</strong></div>
       <div class="hz-paper-venue">Under review at Journal of Computational Social Science, 2026</div>
       <div class="hz-paper-links">
+        <a href="{{ '/assets/pdf/pooled-shares-trust-reddit.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">paper</a> /
         <a href="{{ '/research/genai-trust/' | relative_url }}">project page</a> /
-        <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7671698" target="_blank" rel="noopener noreferrer">preprint</a> /
         <a href="https://github.com/ivyhongzhan/genai-trust-reddit-analysis" target="_blank" rel="noopener noreferrer">code</a> /
         <a href="https://zenodo.org/records/23666151" target="_blank" rel="noopener noreferrer">supplement</a>
       </div>
@@ -113,8 +113,8 @@ I work in human computer interaction, information science, and computational soc
       <div class="hz-paper-authors"><strong>Hong Zhan</strong></div>
       <div class="hz-paper-venue">Research Prototype &amp; Study Protocol, 2026</div>
       <div class="hz-paper-links">
-        <a href="{{ '/research/ai-trust-verification/' | relative_url }}">case study</a> /
-        <a href="https://ivyhongzhan.github.io/ai-trust-verification/" target="_blank" rel="noopener noreferrer">live demo</a> /
+        <a href="{{ '/research/ai-trust-verification/' | relative_url }}">project page</a> /
+        <a href="https://ivyhongzhan.github.io/ai-trust-verification/" target="_blank" rel="noopener noreferrer">demo</a> /
         <a href="https://github.com/ivyhongzhan/ai-trust-verification" target="_blank" rel="noopener noreferrer">code</a>
       </div>
       <p class="hz-paper-desc">A React and TypeScript workspace built from the Reddit audit findings where people check AI answers one claim at a time, note source limits, and record reasons for trust and distrust separately, accompanied by a randomized study protocol comparing structured evidence review with plain notes.</p>
@@ -132,8 +132,8 @@ I work in human computer interaction, information science, and computational soc
       <div class="hz-paper-authors"><strong>Hong Zhan</strong></div>
       <div class="hz-paper-venue">Undergraduate Research, Wuchang University of Technology, 2020 to 2021 (Rebuilt 2026)</div>
       <div class="hz-paper-links">
-        <a href="{{ '/research/recruitment-system/' | relative_url }}">case study</a> /
-        <a href="{{ '/assets/recruitment-demo.html' | relative_url }}">live demo</a> /
+        <a href="{{ '/research/recruitment-system/' | relative_url }}">project page</a> /
+        <a href="{{ '/assets/recruitment-demo.html' | relative_url }}">demo</a> /
         <a href="https://github.com/ivyhongzhan/recruitment-management-system" target="_blank" rel="noopener noreferrer">code</a>
       </div>
       <p class="hz-paper-desc">Designed an application review interface showing screening criteria and missing fields, ran usability sessions with eight reviewers talking through their decisions to see where errors slipped past, and built the workflow across six hiring stages in Spring Boot and MySQL with automated tests.</p>

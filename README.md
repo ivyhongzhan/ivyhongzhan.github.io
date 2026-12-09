@@ -9,15 +9,15 @@ I study how people evaluate online information and generative AI, and how resear
 ## Research & Projects
 
 - **How LLM Labels Change Comparisons of Trust Discourse Across Reddit Communities** (Under review at _PACM HCI / CSCW_)  
-  [Paper (PDF)](https://ivyhongzhan.github.io/assets/pdf/llm-labels-trust-reddit.pdf) · [Interactive Demo](https://ivyhongzhan.github.io/research/llm-labels-trust-reddit/demo/) · [Code](https://github.com/ivyhongzhan/llm-labels-trust-reddit) · [Supplement](https://doi.org/10.5281/zenodo.24649333)
+  [paper](https://ivyhongzhan.github.io/assets/pdf/llm-labels-trust-reddit.pdf) / [demo](https://ivyhongzhan.github.io/research/llm-labels-trust-reddit/demo/) / [code](https://github.com/ivyhongzhan/llm-labels-trust-reddit) / [supplement](https://doi.org/10.5281/zenodo.24649333)
 - **Making University Policies Actionable Through Collaborative Articulation Work Among Chinese International Students** (Under review at _PACM HCI / CSCW_)  
-  [Paper (PDF)](https://github.com/ivyhongzhan/university-policy-articulation-work/blob/main/paper.pdf) · [Project Page](https://ivyhongzhan.github.io/research/masters/) · [Materials](https://github.com/ivyhongzhan/university-policy-articulation-work) · [Analysis Toolkit](https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit)
+  [paper](https://ivyhongzhan.github.io/assets/pdf/university-policy-articulation-work.pdf) / [project page](https://ivyhongzhan.github.io/research/masters/) / [code](https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit) / [supplement](https://github.com/ivyhongzhan/university-policy-articulation-work)
 - **Pooled Shares Mask Community Reversals in AI Trust Discourse on Reddit** (Under review at _Journal of Computational Social Science_)  
-  [Project Page](https://ivyhongzhan.github.io/research/genai-trust/) · [SSRN Preprint](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7671698) · [Code](https://github.com/ivyhongzhan/genai-trust-reddit-analysis) · [Supplement](https://zenodo.org/records/23666151)
+  [paper](https://ivyhongzhan.github.io/assets/pdf/pooled-shares-trust-reddit.pdf) / [project page](https://ivyhongzhan.github.io/research/genai-trust/) / [code](https://github.com/ivyhongzhan/genai-trust-reddit-analysis) / [supplement](https://zenodo.org/records/23666151)
 - **AI Trust & Verification Workspace**  
-  [Case Study](https://ivyhongzhan.github.io/research/ai-trust-verification/) · [Live Demo](https://ivyhongzhan.github.io/ai-trust-verification/) · [Code](https://github.com/ivyhongzhan/ai-trust-verification)
+  [project page](https://ivyhongzhan.github.io/research/ai-trust-verification/) / [demo](https://ivyhongzhan.github.io/ai-trust-verification/) / [code](https://github.com/ivyhongzhan/ai-trust-verification)
 - **Screening Transparency and Human Review in Recruitment Systems**  
-  [Case Study](https://ivyhongzhan.github.io/research/recruitment-system/) · [Live Demo](https://ivyhongzhan.github.io/assets/recruitment-demo.html) · [Code](https://github.com/ivyhongzhan/recruitment-management-system)
+  [project page](https://ivyhongzhan.github.io/research/recruitment-system/) / [demo](https://ivyhongzhan.github.io/assets/recruitment-demo.html) / [code](https://github.com/ivyhongzhan/recruitment-management-system)
 
 ## Contact
 

@@ -12,7 +12,7 @@ description: Research in human computer interaction, information science, and co
 
 We audit a public archive of **230,567 Reddit posts** across **39 subreddits** labeled under seven OpenAI configurations and compare them against **2,633 human annotations**. *Competence* ranks first inside 28 of 29 eligible subreddits under all seven configurations, yet **42.8% of 3,766 pairwise comparisons** across communities flip direction when the output field changes.
 
-[Paper (PDF)]({{ '/assets/pdf/llm-labels-trust-reddit.pdf' | relative_url }}) · [Interactive Audit Demo]({{ '/research/llm-labels-trust-reddit/demo/' | relative_url }}) · [Code](https://github.com/ivyhongzhan/llm-labels-trust-reddit) · [Supplement](https://doi.org/10.5281/zenodo.24649333)
+[paper]({{ '/assets/pdf/llm-labels-trust-reddit.pdf' | relative_url }}) / [demo]({{ '/research/llm-labels-trust-reddit/demo/' | relative_url }}) / [code](https://github.com/ivyhongzhan/llm-labels-trust-reddit) / [supplement](https://doi.org/10.5281/zenodo.24649333)
 
 ---
 
@@ -22,7 +22,7 @@ We audit a public archive of **230,567 Reddit posts** across **39 subreddits** l
 
 Through **15 Mandarin interviews** at a UK university (**55 firsthand information episodes** and **13 cautionary accounts** coded in NVivo), this study shows how students separate source credibility, personal applicability, and knowing what to do next across Chinese social platforms, university documents, and peer networks.
 
-[Paper (PDF)](https://github.com/ivyhongzhan/university-policy-articulation-work/blob/main/paper.pdf) · [Project Page]({{ '/research/masters/' | relative_url }}) · [Materials](https://github.com/ivyhongzhan/university-policy-articulation-work) · [Analysis Toolkit](https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit)
+[paper]({{ '/assets/pdf/university-policy-articulation-work.pdf' | relative_url }}) / [project page]({{ '/research/masters/' | relative_url }}) / [code](https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit) / [supplement](https://github.com/ivyhongzhan/university-policy-articulation-work)
 
 ---
 
@@ -32,7 +32,7 @@ Through **15 Mandarin interviews** at a UK university (**55 firsthand informatio
 
 Across **8,519 posts** from five technical subreddits, *Neither* (**41.7%**) and *Trust* (**40.0%**) nearly tie when pooled because ChatGPTCoding accounts for **62.6%** of the sample. Breaking the data out by community shows that *Trust* leads in programming and ChatGPTCoding while trailing by 12.2 to 22.5 percentage points in webdev, GitHub, and compsci.
 
-[Project Page]({{ '/research/genai-trust/' | relative_url }}) · [Preprint](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7671698) · [Code](https://github.com/ivyhongzhan/genai-trust-reddit-analysis) · [Supplement](https://zenodo.org/records/23666151)
+[paper]({{ '/assets/pdf/pooled-shares-trust-reddit.pdf' | relative_url }}) / [project page]({{ '/research/genai-trust/' | relative_url }}) / [code](https://github.com/ivyhongzhan/genai-trust-reddit-analysis) / [supplement](https://zenodo.org/records/23666151)
 
 ---
 
@@ -42,7 +42,7 @@ Across **8,519 posts** from five technical subreddits, *Neither* (**41.7%**) and
 
 A React and TypeScript workspace built from the Reddit audit findings where people check AI answers one claim at a time, note source limits, and record reasons for trust and distrust separately, accompanied by a randomized study protocol comparing structured evidence review with plain notes.
 
-[Case Study]({{ '/research/ai-trust-verification/' | relative_url }}) · [Live Demo](https://ivyhongzhan.github.io/ai-trust-verification/) · [Code](https://github.com/ivyhongzhan/ai-trust-verification)
+[project page]({{ '/research/ai-trust-verification/' | relative_url }}) / [demo](https://ivyhongzhan.github.io/ai-trust-verification/) / [code](https://github.com/ivyhongzhan/ai-trust-verification)
 
 ---
 
@@ -52,4 +52,4 @@ A React and TypeScript workspace built from the Reddit audit findings where peop
 
 Designed an application review interface showing screening criteria and missing fields, ran usability sessions with eight reviewers talking through their decisions, and built the workflow across six hiring stages in Spring Boot and MySQL with automated tests.
 
-[Case Study]({{ '/research/recruitment-system/' | relative_url }}) · [Live Demo]({{ '/assets/recruitment-demo.html' | relative_url }}) · [Code](https://github.com/ivyhongzhan/recruitment-management-system)
+[project page]({{ '/research/recruitment-system/' | relative_url }}) / [demo]({{ '/assets/recruitment-demo.html' | relative_url }}) / [code](https://github.com/ivyhongzhan/recruitment-management-system)
