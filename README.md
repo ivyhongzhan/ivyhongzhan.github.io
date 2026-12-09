@@ -10,7 +10,7 @@ I study how people evaluate online information and generative AI, and how resear
 
 - **How LLM Labels Change Comparisons of Trust Discourse Across Reddit Communities** (Under review at _PACM HCI / CSCW_)  
   [paper](https://ivyhongzhan.github.io/assets/pdf/llm-labels-trust-reddit.pdf) / [demo](https://ivyhongzhan.github.io/research/llm-labels-trust-reddit/demo/) / [code](https://github.com/ivyhongzhan/llm-labels-trust-reddit) / [supplement](https://doi.org/10.5281/zenodo.24649333)
-- **Making University Policies Actionable Through Collaborative Articulation Work Among Chinese International Students** (Under review at _PACM HCI / CSCW_)  
+- **Making Information Actionable Across Platforms, Institutions, and Peer Networks: Articulation Work Among Chinese International Students** (Under review at _PACM HCI / CSCW_)  
   [paper](https://ivyhongzhan.github.io/assets/pdf/university-policy-articulation-work.pdf) / [project page](https://ivyhongzhan.github.io/research/masters/) / [code](https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit) / [supplement](https://github.com/ivyhongzhan/university-policy-articulation-work)
 - **Pooled Shares Mask Community Reversals in AI Trust Discourse on Reddit** (Under review at _Journal of Computational Social Science_)  
   [paper](https://ivyhongzhan.github.io/assets/pdf/pooled-shares-trust-reddit.pdf) / [project page](https://ivyhongzhan.github.io/research/genai-trust/) / [code](https://github.com/ivyhongzhan/genai-trust-reddit-analysis) / [supplement](https://zenodo.org/records/23666151)

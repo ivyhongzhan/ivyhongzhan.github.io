@@ -16,11 +16,11 @@ We audit a public archive of **230,567 Reddit posts** across **39 subreddits** l
 
 ---
 
-## Making University Policies Actionable Through Collaborative Articulation Work Among Chinese International Students
+## Making Information Actionable Across Platforms, Institutions, and Peer Networks: Articulation Work Among Chinese International Students
 
 **Hong Zhan · Under review at PACM HCI (CSCW), 2026**
 
-Through **15 Mandarin interviews** at a UK university (**55 firsthand information episodes** and **13 cautionary accounts** coded in NVivo), this study shows how students separate source credibility, personal applicability, and knowing what to do next across Chinese social platforms, university documents, and peer networks.
+Through **15 Mandarin interviews** at a UK university (**55 firsthand information episodes** and **13 cautionary accounts** coded in NVivo), this study separates credibility and case-specific applicability from task-level actionability and distinguishes individual from cooperative articulation work across Chinese social platforms, institutional documents, and peer networks.
 
 [paper]({{ '/assets/pdf/university-policy-articulation-work.pdf' | relative_url }}) / [project page]({{ '/research/masters/' | relative_url }}) / [code](https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit) / [supplement](https://github.com/ivyhongzhan/university-policy-articulation-work)
 

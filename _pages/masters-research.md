@@ -1,12 +1,12 @@
 ---
 layout: page
-title: "Making University Policies Actionable Through Collaborative Articulation Work"
+title: "Making Information Actionable Across Platforms, Institutions, and Peer Networks"
 permalink: /research/masters/
 nav: false
-description: "Making University Policies Actionable Through Collaborative Articulation Work Among Chinese International Students."
+description: "Making Information Actionable Across Platforms, Institutions, and Peer Networks: Articulation Work Among Chinese International Students."
 ---
 
-## Making University Policies Actionable Through Collaborative Articulation Work Among Chinese International Students
+## Making Information Actionable Across Platforms, Institutions, and Peer Networks: Articulation Work Among Chinese International Students
 
 **Hong Zhan**<br>
 _Under review at PACM HCI (CSCW)_
@@ -21,13 +21,13 @@ _Under review at PACM HCI (CSCW)_
 
 - Conducted **15 Mandarin interviews** (about 60 minutes each) with Chinese students at a UK university between February and September 2023 (**11 master’s students** in their first year in the UK and **4 undergraduates** in years two and three across humanities, social sciences, engineering, health, and life sciences).
 - Transcribed and coded the interviews thematically in **NVivo**, analyzed public social media posts across Xiaohongshu, Zhihu, Weibo, Douyin, Reddit, Trustpilot, and The Student Room together with WeChat examples shared in interviews, and organized the cases into an **episode matrix**.
-- Examined **55 firsthand information episodes** and **13 cautionary accounts**, and met with all 15 participants afterward to check interpretations against their accounts.
+- Examined **55 firsthand information episodes** (36 university and academic episodes and 19 everyday service episodes; 29 involving active interpersonal participation) and **13 cautionary accounts**, and met with all 15 participants afterward to check interpretations against their accounts.
 
 ## Key findings
 
-- **Credibility, personal applicability, and knowing what to do next are separate judgments.** Students used Chinese social platforms to spot opportunities and everyday terms while filtering out promotional posts (_ruanguang_ and _yinliu_), checked university handbooks and UK public sites (GOV.UK, NHS, HMRC, DVSA, local councils) for formal rules, and still turned to staff or peers when an official rule left their situation unclear.
-- **Resolving terminology, missing conditions, and repeated rumors.** All 15 participants ran into terminology mismatches, either everyday Chinese labels grouping distinct procedures together (such as Basic vs. Enhanced DBS, prior consent vs. post study debriefing, or different workshop equipment) or literal translations that missed official English terms (_COSHH_, _burden of proof_, _repeat prescriptions_, _Travel Grant_). Among 13 participants who encountered a rumor repeated across platforms, only four noticed identical wording or a shared source.
-- **Peer help and the social costs of asking.** Peers helped decode local systems, locate physical and online resources, review drafts, and translate terms. Even so, students sometimes held back from asking when a question risked exposing a gap in basic knowledge, imposing on busy peers, or revealing interest in a scarce opportunity. Framing questions around a document, messaging trusted seniors privately, and showing prior effort made asking easier.
+- **Credibility and case-specific applicability are evaluative judgments; actionability is a task-level condition.** Students used Chinese social platforms to spot opportunities and everyday terms while filtering out promotional posts (_ruanguang_ and _yinliu_), checked university handbooks and UK public sites (GOV.UK, NHS, HMRC, DVSA, local councils) for formal rules, and still turned to staff or peers when an official rule left their situation unclear.
+- **Individual and cooperative articulation work across terminology, scope, and provenance.** All 15 participants ran into terminology mismatches, either everyday Chinese labels grouping distinct procedures together (such as Basic vs. Enhanced DBS, prior consent vs. post study debriefing, or different workshop equipment) or literal translations that missed official English terms (_COSHH_, _burden of proof_, _repeat prescriptions_, _Travel Grant_). Among 13 participants who encountered a rumor repeated across platforms, only four noticed identical wording or a shared source.
+- **Peer help and the social costs of asking.** Peers helped decode local systems, locate physical and online resources, review drafts, and translate terms. Even so, students sometimes held back from asking when a question risked exposing a gap in basic knowledge (9/15 participants), imposing on busy peers (4/15), or, in a smaller set of accounts, revealing interest in a competitive opportunity (3/15). Framing questions around a document, messaging trusted seniors privately, and showing prior effort made asking easier.
 
 ## Paper and supplementary materials
 

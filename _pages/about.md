@@ -69,7 +69,7 @@ I work in human computer interaction, information science, and computational soc
       </a>
     </div>
     <div class="hz-paper-info">
-      <a class="hz-paper-title" href="{{ '/research/masters/' | relative_url }}">Making University Policies Actionable Through Collaborative Articulation Work Among Chinese International Students</a>
+      <a class="hz-paper-title" href="{{ '/research/masters/' | relative_url }}">Making Information Actionable Across Platforms, Institutions, and Peer Networks: Articulation Work Among Chinese International Students</a>
       <div class="hz-paper-authors"><strong>Hong Zhan</strong></div>
       <div class="hz-paper-venue">Under review at PACM HCI (CSCW), 2026</div>
       <div class="hz-paper-links">
@@ -78,7 +78,7 @@ I work in human computer interaction, information science, and computational soc
         <a href="https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit" target="_blank" rel="noopener noreferrer">code</a> /
         <a href="https://github.com/ivyhongzhan/university-policy-articulation-work" target="_blank" rel="noopener noreferrer">supplement</a>
       </div>
-      <p class="hz-paper-desc">Through 15 Mandarin interviews at a UK university (55 firsthand information episodes and 13 cautionary accounts coded in NVivo), this study shows how students separate source credibility, personal applicability, and knowing what to do next across Chinese social platforms, university documents, and peer networks.</p>
+      <p class="hz-paper-desc">Through 15 Mandarin interviews at a UK university (55 firsthand information episodes and 13 cautionary accounts coded in NVivo), this study separates credibility and case-specific applicability from task-level actionability and distinguishes individual from cooperative articulation work across Chinese social platforms, institutional documents, and peer networks.</p>
     </div>
   </article>
 
