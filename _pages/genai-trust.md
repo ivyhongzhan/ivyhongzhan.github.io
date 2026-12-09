@@ -19,12 +19,12 @@ How do pooled shares of trust and distrust in generative AI compare with distrib
 
 I analyzed public Reddit annotation records released by Pessianzadeh et al. (2026), examining **8,519 classification records** across five technical subreddits alongside **4,964 dimension records** from the companion dimension archive.
 
-I compared pooled, community, and half year distributions from the first half of 2023 through the first half of 2025. For trust and distrust dimensions, I used a single consistent model output field (`Output_gpt-4.1-2025-04-14_few`) across all dimensions so every community comparison rests on the same labeling specification.
+I compared pooled, community, and half year distributions from the first half of 2023 through the first half of 2025. As an exploratory supplementary description, I also summarized the separate dimensions archive using a substitute model output field (`Output_gpt-4.1-2025-04-14_few`, without dimension-level reliability metrics) because the source study's mixed-field map could not be reproduced from the public release.
 
 ## Key findings
 
 - **The pooled leader flips across communities.** _Neither_ accounts for **41.7%** of pooled records and _Trust_ accounts for **40.0%**, largely because ChatGPTCoding contributes **5,332 of 8,519 posts (62.6%)**. Looking at each community separately, _Trust_ leads in programming (**46.2%**, +7.4 percentage points over _Neither_) and ChatGPTCoding (**43.1%**, +5.4 percentage points), whereas _Neither_ leads in webdev (**50.4%**), GitHub (**47.6%**), and compsci (**53.0%**), with Cramér’s _V_ = 0.073.
-- **Competence leads the dimension archive.** Across the 4,964 dimension records, Competence appears in **70.6%** of posts, followed by Reliability (**49.4%**) and Familiarity (**45.2%**).
+- **Exploratory dimension indicators (supplementary).** In the exploratory dimensions analysis (*N* = 4,964), Competence is the most frequent model-assigned indicator (**70.6%**), followed by Reliability (**49.4%**) and Familiarity (**45.2%**).
 - **Aggregation hides composition shifts.** Reporting community and temporal distributions alongside pooled totals shows where overall shares are driven by a single large forum or uneven time coverage.
 
 ![Pooled and community distributions of trust and distrust]({{ '/assets/img/research/pooled-shares-thumb.png' | relative_url }})
