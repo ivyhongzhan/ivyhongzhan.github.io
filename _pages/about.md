@@ -104,6 +104,26 @@ I work in human computer interaction, information science, and computational soc
 
   <article class="hz-paper-row">
     <div class="hz-paper-media">
+      <a href="{{ '/research/chatbot-credibility/' | relative_url }}">
+        <img src="{{ '/assets/img/research/chatbot-credibility-thumb.png' | relative_url }}" alt="Mean absolute error reduction over the training median across GPT-3, ELIZA, and MIcha" width="640" height="427" loading="lazy">
+      </a>
+    </div>
+    <div class="hz-paper-info">
+      <a class="hz-paper-title" href="{{ '/research/chatbot-credibility/' | relative_url }}">Can User Messages Predict How Trustworthy or Credible a Chatbot Seems?</a>
+      <div class="hz-paper-authors"><strong>Hong Zhan</strong></div>
+      <div class="hz-paper-venue">Submitted to the AEJMC Southeast Colloquium, 2026</div>
+      <div class="hz-paper-links">
+        <a href="{{ '/assets/pdf/chatbot-credibility.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">paper</a> /
+        <a href="{{ '/research/chatbot-credibility/' | relative_url }}">project page</a> /
+        <a href="https://github.com/ivyhongzhan/chatbot-credibility/tree/main/code" target="_blank" rel="noopener noreferrer">code</a> /
+        <a href="https://doi.org/10.5281/zenodo.25006127" target="_blank" rel="noopener noreferrer">supplement</a>
+      </div>
+      <p class="hz-paper-desc">Tests whether a user's own messages predict perceived chatbot trustworthiness or credibility across GPT-3 (<em>n</em> = 160), ELIZA (<em>n</em> = 150), and MIcha (<em>n</em> = 120). While text models beat the training median for perceived effectiveness, they rarely outperform a constant baseline for trustworthiness or credibility, and 27 of 30 coded GPT-3 chats contained no explicit expression of trust.</p>
+    </div>
+  </article>
+
+  <article class="hz-paper-row">
+    <div class="hz-paper-media">
       <a href="{{ '/research/ai-trust-verification/' | relative_url }}">
         <img src="{{ '/assets/img/research/ai-trust-verification-thumb.png' | relative_url }}" alt="AI Trust and Verification review workspace" width="640" height="418" loading="lazy">
       </a>

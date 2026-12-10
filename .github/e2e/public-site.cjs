@@ -105,11 +105,11 @@ async function go(page, url, label) {
     }
     await go(mobile, base + "/", "Research homepage mobile reread");
     const rows = mobile.locator(".hz-paper-row");
-    assert.equal(await rows.count(), 5);
+    assert.equal(await rows.count(), 6);
     const homeDemoHref = await mobile.locator(".hz-paper-row a").filter({ hasText: /^demo$/ }).last().getAttribute("href");
     assert.ok(homeDemoHref && homeDemoHref.endsWith("/assets/recruitment-demo.html"), "Homepage demo link incorrect: " + homeDemoHref);
     await mobile.screenshot({ path: resultsDir + "/mobile-home.png", fullPage: true });
-    passed("Five research/project rows and recruitment demo link are present on live homepage");
+    passed("Six research/project rows and recruitment demo link are present on live homepage");
 
     // Verify the current homepage itself, not only the recruitment demo.
     const desktopHome = await context.newPage();
@@ -117,7 +117,7 @@ async function go(page, url, label) {
     await desktopHome.setViewportSize({ width: 1440, height: 900 });
     await go(desktopHome, base + "/", "Desktop academic homepage");
     const desktopRows = desktopHome.locator(".hz-paper-row");
-    assert.equal(await desktopRows.count(), 5);
+    assert.equal(await desktopRows.count(), 6);
     const desktopGeometry = await desktopRows.evaluateAll((items) => items.map((row) => {
       const r = row.getBoundingClientRect();
       const media = row.querySelector(".hz-paper-media").getBoundingClientRect();
@@ -153,7 +153,7 @@ async function go(page, url, label) {
       const r = card.getBoundingClientRect();
       return { x: r.x, y: r.y, width: r.width, height: r.height };
     }));
-    assert.equal(mobileGeometry.length, 5);
+    assert.equal(mobileGeometry.length, 6);
     assert.ok(mobileGeometry.every((item) => Math.abs(item.x - mobileGeometry[0].x) < 2), "Mobile rows should use one aligned column");
     for (let i = 1; i < mobileGeometry.length; i++) {
       assert.ok(mobileGeometry[i - 1].y + mobileGeometry[i - 1].height <= mobileGeometry[i].y + 1, "Mobile rows should be stacked without overlap");

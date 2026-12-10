@@ -14,6 +14,8 @@ I study how people evaluate online information and generative AI, and how resear
   [paper](https://ivyhongzhan.github.io/assets/pdf/university-policy-articulation-work.pdf) / [project page](https://ivyhongzhan.github.io/research/masters/) / [code](https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit) / [supplement](https://github.com/ivyhongzhan/university-policy-articulation-work)
 - **Pooled Shares Mask Community Reversals in AI Trust Discourse on Reddit** (Under review at _Journal of Computational Social Science_)  
   [paper](https://ivyhongzhan.github.io/assets/pdf/pooled-shares-trust-reddit.pdf) / [project page](https://ivyhongzhan.github.io/research/genai-trust/) / [code](https://github.com/ivyhongzhan/genai-trust-reddit-analysis) / [supplement](https://zenodo.org/records/23666151)
+- **Can User Messages Predict How Trustworthy or Credible a Chatbot Seems?** (Submitted to the _AEJMC Southeast Colloquium_)  
+  [paper](https://ivyhongzhan.github.io/assets/pdf/chatbot-credibility.pdf) / [project page](https://ivyhongzhan.github.io/research/chatbot-credibility/) / [code](https://github.com/ivyhongzhan/chatbot-credibility/tree/main/code) / [supplement](https://doi.org/10.5281/zenodo.25006127)
 - **AI Trust & Verification Workspace**  
   [project page](https://ivyhongzhan.github.io/research/ai-trust-verification/) / [demo](https://ivyhongzhan.github.io/ai-trust-verification/) / [code](https://github.com/ivyhongzhan/ai-trust-verification)
 - **Screening Transparency and Human Review in Recruitment Systems**  

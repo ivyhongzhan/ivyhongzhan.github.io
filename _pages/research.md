@@ -36,6 +36,16 @@ Across **8,519 posts** from five technical subreddits, *Neither* (**41.7%**) and
 
 ---
 
+## Can User Messages Predict How Trustworthy or Credible a Chatbot Seems?
+
+**Hong Zhan · Submitted to the AEJMC Southeast Colloquium, 2026**
+
+Tests whether a user's own messages predict perceived chatbot trustworthiness or credibility across GPT-3 (*n* = 160), ELIZA (*n* = 150), and MIcha (*n* = 120). While text models beat the training median for perceived effectiveness, they rarely outperform a constant baseline for trustworthiness or credibility, and 27 of 30 coded GPT-3 chats contained no explicit expression of trust.
+
+[paper]({{ '/assets/pdf/chatbot-credibility.pdf' | relative_url }}) / [project page]({{ '/research/chatbot-credibility/' | relative_url }}) / [code](https://github.com/ivyhongzhan/chatbot-credibility/tree/main/code) / [supplement](https://doi.org/10.5281/zenodo.25006127)
+
+---
+
 ## AI Trust & Verification Workspace
 
 **Hong Zhan · Research Prototype & Study Protocol, 2026**
