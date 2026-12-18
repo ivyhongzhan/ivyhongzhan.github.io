@@ -25,12 +25,13 @@ I built **AI Trust & Verification Workspace** to study that verification process
 Built with **React, TypeScript, and Vite**, the workspace breaks verification down to individual claims rather than rating a whole response at once:
 
 - **Intended use context:** Contrasts personal planning with public communication tasks so reviewers weigh what is at stake before checking claims.
-- **Claim breakdown:** Splits an AI answer into editable claims with clear review states (`Unreviewed`, `Supported`, `Contradicted`, `Mixed`, `Unresolved`).
-- **Source limits:** Lets people attach excerpts from reference material, mark whether each source supports, challenges, or adds context to a claim, and note missing conditions.
-- **Separate trust and distrust notes:** Keeps reasons to trust, reasons to distrust, and open questions in distinct fields, with local browser saving and JSON or Markdown export.
+- **Claim breakdown:** Splits an AI answer into editable claims with explicit review states (`Unreviewed`, `Supported`, `Contradicted`, `Mixed evidence`, `Unresolved`).
+- **Source limits:** Attaches source excerpts tagged as supporting, challenging, or context, with a required note on scope and limitations.
+- **Separate trust and doubt fields:** Keeps reasons to rely on an answer and reasons for doubt in distinct boxes before an overall use decision, with local browser storage and JSON/Markdown export.
+- **Control condition preview:** Includes a toggle between the structured workspace and the plain-notes control arm from the study protocol.
 
 ## Study protocol
 
-Alongside the software, I wrote a randomized experiment protocol and scenario materials comparing this structured review workspace against plain note taking across personal planning and public communication tasks, measuring both judgment quality and review effort. Data collection has not started yet.
+Alongside the prototype, I prepared a two-arm randomized study protocol and sample materials comparing the structured workspace against plain notes across personal planning and public communication tasks to evaluate judgment quality and review effort. Data collection has not started yet.
 
 [Back to home]({{ '/' | relative_url }}) · [Research overview]({{ '/research/' | relative_url }})

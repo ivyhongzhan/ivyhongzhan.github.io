@@ -58,7 +58,7 @@ I work in human computer interaction, information science, and computational soc
         <a href="https://github.com/ivyhongzhan/llm-labels-trust-reddit" target="_blank" rel="noopener noreferrer">code</a> /
         <a href="https://doi.org/10.5281/zenodo.24649333" target="_blank" rel="noopener noreferrer">supplement</a>
       </div>
-      <p class="hz-paper-desc">We audit a public archive of 230,567 Reddit posts across 39 subreddits labeled under seven OpenAI configurations and compare them against 2,633 human annotations. <em>Competence</em> ranks first inside 28 of 29 eligible subreddits under all seven configurations, yet 42.8% of 3,766 pairwise comparisons across communities flip direction when the output field changes.</p>
+      <p class="hz-paper-desc">Audits a public archive of 230,567 Reddit posts across 39 subreddits labeled under seven OpenAI configurations against 2,633 human annotations. <em>Competence</em> ranks first inside 28 of 29 eligible subreddits under all seven configurations, yet 42.8% of 3,766 pairwise comparisons across communities flip direction when the output field changes.</p>
     </div>
   </article>
 
@@ -137,7 +137,7 @@ I work in human computer interaction, information science, and computational soc
         <a href="https://ivyhongzhan.github.io/ai-trust-verification/" target="_blank" rel="noopener noreferrer">demo</a> /
         <a href="https://github.com/ivyhongzhan/ai-trust-verification" target="_blank" rel="noopener noreferrer">code</a>
       </div>
-      <p class="hz-paper-desc">A React and TypeScript workspace built from the Reddit audit findings where people check AI answers one claim at a time, note source limits, and record reasons for trust and distrust separately, accompanied by a randomized study protocol comparing structured evidence review with plain notes.</p>
+      <p class="hz-paper-desc">React and TypeScript prototype built from the Reddit audit findings for reviewing AI answers claim by claim with source scope notes and separate trust/doubt fields, paired with a randomized study protocol comparing structured verification against plain notes.</p>
     </div>
   </article>
 

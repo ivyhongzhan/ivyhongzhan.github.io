@@ -30,7 +30,7 @@ In 2026, I rebuilt the recruitment pipeline from scratch in **Java, Spring Boot,
 
 ## Browser demos
 
-- **[Candidate Pipeline Demo]({{ '/assets/recruitment-demo.html' | relative_url }})**: Browser workspace using `localStorage` and sample applicant records to show the six hiring stages, transition checks, and change history.
+- **[Candidate Pipeline Demo]({{ '/assets/recruitment-demo.html' | relative_url }})**: Browser prototype using `localStorage` and 14 synthetic applicant records to show explicit role criteria, missing-field indicators, six-stage transition checks, and operation-event history.
 - **[Recruitment Lens]({{ '/assets/recruitment-lens.html' | relative_url }})**: Descriptive analytics view over 360 sample applications for exploring stage reach rates and source channels ([source](https://github.com/ivyhongzhan/recruitment-management-system/tree/main/analytics-lens)).
 
 [Back to home]({{ '/' | relative_url }}) · [Research overview]({{ '/research/' | relative_url }})
