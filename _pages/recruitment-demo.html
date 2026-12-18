@@ -1,81 +1,517 @@
 ---
 layout: default
 portfolio_demo: true
-title: "Recruitment Workflow Demo"
+title: "Screening Transparency and Human Review — Interactive Demo"
 permalink: /research/recruitment-system/demo/
 nav: false
-description: "Interactive candidate pipeline across six hiring stages with local browser storage."
+description: "Candidate screening prototype with explicit role criteria, missing-field indicators, six-stage validation, and local event history."
 ---
 
 <section class="hz-demo" aria-labelledby="hz-demo-heading">
   <style>
-    .hz-demo{--ink:#162438;--muted:#536477;--line:#dce4ed;--panel:#fff;--bg:#f5f7fb;color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    .hz-demo *{box-sizing:border-box}.hz-demo button,.hz-demo input,.hz-demo select{font:inherit}.hz-demo button:focus-visible,.hz-demo input:focus-visible,.hz-demo select:focus-visible{outline:3px solid #4f76d6;outline-offset:2px}
-    .hz-demo .hero p + p{margin-top:12px}
-    .hz-demo .hero{background:#142b43;color:#fff;border-radius:16px;padding:clamp(22px,4vw,42px);margin:10px 0 20px}
-    .hz-demo .eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.11em;color:#a9d1f4;text-transform:uppercase}.hz-demo h1{color:#fff!important;font-size:clamp(1.45rem,3vw,2.25rem);margin:8px 0 12px!important;line-height:1.22}.hz-demo .hero p{max-width:72ch;color:#e3edf6;margin:0}
-    .hz-demo .notice{background:#eef4fa;border:1px solid #cbd9ec;padding:12px 16px;border-radius:10px;font-size:.87rem;line-height:1.55;margin:0 0 18px}
-    .hz-demo .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}.hz-demo .metric{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px}.hz-demo .metric .value{font-size:1.85rem;font-weight:750;line-height:1.3}.hz-demo .metric .label{font-size:.8rem;color:var(--muted)}
-    .hz-demo .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin:22px 0 12px}.hz-demo .controls{display:flex;gap:10px;flex-wrap:wrap}.hz-demo label{display:flex;flex-direction:column;font-size:.8rem;font-weight:650;gap:5px}.hz-demo input,.hz-demo select{background:#fff;color:var(--ink);border:1px solid #aab9c8;border-radius:8px;padding:10px 12px;min-height:42px}.hz-demo input{width:min(260px,85vw)}.hz-demo .count{font-size:.88rem;color:var(--muted);padding:0 0 8px}
-    .hz-demo .board-scroll{overflow-x:auto;padding:0 0 15px;scrollbar-width:thin;scrollbar-color:#7792ad #edf2f7}.hz-demo .board{display:grid;grid-template-columns:repeat(6,minmax(190px,1fr));gap:12px;min-width:1210px}.hz-demo .column{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:185px}.hz-demo .column h2{display:flex;align-items:center;justify-content:space-between;font-size:.88rem!important;font-weight:700!important;margin:0 0 12px!important;color:var(--ink)!important}.hz-demo .total{background:#e2e9f2;border-radius:20px;padding:2px 8px;color:#334761;font-size:.76rem}
-    .hz-demo .person{width:100%;text-align:left;display:block;background:#fff;border:1px solid #dce4eb;border-radius:10px;margin:0 0 9px;padding:12px;cursor:pointer;color:var(--ink)}.hz-demo .person:hover{border-color:#4879a9;box-shadow:0 2px 10px #1d395416}.hz-demo .person strong{display:block;font-size:.84rem}.hz-demo .person span{display:block;font-size:.75rem;color:var(--muted);margin-top:5px;line-height:1.45}.hz-demo .empty{font-size:.77rem;color:var(--muted);padding:8px}
-    .hz-demo .footnote{font-size:.81rem;color:var(--muted);line-height:1.6}.hz-demo dialog{max-width:490px;width:calc(100% - 36px);border:0;border-radius:16px;padding:25px;background:#fff;color:var(--ink);box-shadow:0 30px 80px #182d4e55}.hz-demo dialog::backdrop{background:#10223890}.hz-demo dialog h2{color:var(--ink);font-size:1.32rem;margin:0 0 12px}.hz-demo dialog p{margin:8px 0}.hz-demo .close{background:#173652;color:#fff;border:0;border-radius:8px;padding:9px 15px;cursor:pointer;margin-top:15px}.hz-demo .detail-grid{display:grid;grid-template-columns:100px 1fr;gap:6px 12px;font-size:.91rem}.hz-demo .detail-grid dt{color:var(--muted)}.hz-demo .detail-grid dd{margin:0;font-weight:600}.hz-demo a{color:#195f9e}
-    @media(max-width:740px){.hz-demo .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.hz-demo .toolbar{display:block}.hz-demo .controls{margin-top:12px}.hz-demo .controls label{flex:1}.hz-demo .controls input{max-width:100%;width:100%}.hz-demo .hero{border-radius:12px}}
+    .hz-demo {
+      --ink: #171c22;
+      --muted: #4b5563;
+      --line: #d8dee6;
+      --line-strong: #b6c2cf;
+      --panel: #ffffff;
+      --bg: #f7f8fa;
+      --accent: #1f4b7a;
+      --accent-soft: #eef4fa;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .hz-demo * { box-sizing: border-box; }
+    .hz-demo button, .hz-demo input, .hz-demo select { font: inherit; }
+    .hz-demo button:focus-visible, .hz-demo input:focus-visible, .hz-demo select:focus-visible, .hz-demo summary:focus-visible, .hz-demo a:focus-visible {
+      outline: 2px solid #b45309;
+      outline-offset: 2px;
+    }
+    .hz-demo a { color: var(--accent); text-underline-offset: 3px; }
+    .hz-demo a:hover { color: #143659; }
 
-    .hz-demo .hz-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;margin:14px 0 8px}
-    .hz-demo .hz-creator{border:1px solid var(--line);border-radius:10px;background:#fff;min-width:205px;flex:1 1 220px}
-    .hz-demo .hz-creator summary{padding:12px 14px;cursor:pointer;font-weight:700;font-size:.86rem}
-    .hz-demo .hz-creator[open] summary{border-bottom:1px solid var(--line)}
-    .hz-demo .hz-form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;padding:13px}
-    .hz-demo .hz-form label{flex:1 1 160px}
-    .hz-demo .hz-form input,.hz-demo .hz-form select{width:100%;min-width:0}
-    .hz-demo .hz-primary,.hz-demo .hz-secondary{border-radius:8px;padding:10px 14px;border:1px solid #1d4369;min-height:42px;cursor:pointer}
-    .hz-demo .hz-primary{background:#163f66;color:white}.hz-demo .hz-primary:hover{background:#265b8d}
-    .hz-demo .hz-secondary{background:white;color:#173a5a;border-color:#9aaec2}.hz-demo .hz-secondary:hover{background:#f1f6fb}
-    .hz-demo .hz-right-actions{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto;align-self:center}
-    .hz-demo .hz-message{min-height:1.4em;font-size:.87rem;color:#22543d;margin:4px 0 7px}
-    .hz-demo .hz-stage-control{display:flex;gap:10px;align-items:flex-end;margin:20px 0 14px;flex-wrap:wrap}
-    .hz-demo .hz-stage-control label{flex:1 1 180px}
-    .hz-demo .hz-history-title{font-size:1rem!important;margin:16px 0 7px!important}
-    .hz-demo .hz-history{padding-left:20px;margin:0;max-height:170px;overflow:auto}
-    .hz-demo .hz-history li{font-size:.83rem;margin:7px 0;color:#536477}
-    .hz-demo .hz-stage-control[hidden]{display:none}
-    .hz-demo .hz-board-hint{display:inline-flex;gap:8px;align-items:center;margin:3px 0 10px;padding:7px 11px;background:#edf4fb;border:1px solid #cedcec;border-radius:999px;color:#244c70;font-size:.78rem;font-weight:650}
-    .hz-demo .hz-design{margin:24px 0 16px;padding:20px 22px;background:#f8fafc;border:1px solid var(--line);border-radius:13px}
-    .hz-demo .hz-design h2{font-size:1.19rem!important;color:var(--ink)!important;margin:0 0 14px!important}
-    .hz-demo .hz-design-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-    .hz-demo .hz-design-list section{min-width:0;border-top:3px solid #97acc5;padding-top:12px}
-    .hz-demo .hz-design-list h3{font-size:.92rem!important;color:var(--ink)!important;margin:0 0 8px!important;line-height:1.45}
-    .hz-demo .hz-design-list p{font-size:.81rem;line-height:1.65;color:#40546a;margin:0 0 8px}
-    .hz-demo .hz-design-list .hz-tradeoff{color:#5d6374}
-    @media(max-width:740px){.hz-demo .hz-design-list{grid-template-columns:1fr}.hz-demo .hz-design{padding:17px}.hz-demo .hz-design-list section{padding-top:10px}}
+    .hz-demo .hero {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 20px 24px;
+      margin: 8px 0 14px;
+    }
+    .hz-demo .hero-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+    .hz-demo h1 {
+      color: var(--ink) !important;
+      font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+      font-weight: 600;
+      letter-spacing: -0.2px;
+      margin: 0 0 10px !important;
+      line-height: 1.3;
+    }
+    .hz-demo .hero p {
+      max-width: 78ch;
+      color: #2c343e;
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .hz-demo .hero p + p { margin-top: 8px; }
+    .hz-demo .hero-cue {
+      font-size: 13px !important;
+      color: var(--muted) !important;
+    }
+
+    .hz-demo .notice {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #2c343e;
+      margin: 0 0 14px;
+    }
+
+    .hz-demo .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      align-items: baseline;
+      padding: 10px 16px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+    .hz-demo .metric {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .hz-demo .metric .value {
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .hz-demo .metric .label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .hz-demo .metric-flag .value { color: #7c4a03; }
+
+    .hz-demo .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin: 14px 0 10px;
+    }
+    .hz-demo .toolbar-title strong {
+      font-size: 15px;
+      font-weight: 600;
+      display: block;
+    }
+    .hz-demo .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hz-demo label {
+      display: flex;
+      flex-direction: column;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      gap: 4px;
+    }
+    .hz-demo input, .hz-demo select {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: 5px;
+      padding: 7px 10px;
+      min-height: 36px;
+      font-size: 13px;
+    }
+    .hz-demo input[type="search"] { width: min(220px, 85vw); }
+
+    .hz-demo .hz-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      margin: 10px 0 6px;
+    }
+    .hz-demo .hz-creator {
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--panel);
+      min-width: 190px;
+      flex: 1 1 210px;
+    }
+    .hz-demo .hz-creator summary {
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .hz-demo .hz-creator[open] summary { border-bottom: 1px solid var(--line); }
+    .hz-demo .hz-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+      padding: 12px;
+    }
+    .hz-demo .hz-form label { flex: 1 1 150px; }
+    .hz-demo .hz-form input, .hz-demo .hz-form select { width: 100%; min-width: 0; }
+
+    .hz-demo .hz-primary, .hz-demo .hz-secondary {
+      border-radius: 5px;
+      padding: 7px 12px;
+      min-height: 36px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .hz-demo .hz-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--accent);
+    }
+    .hz-demo .hz-primary:hover { background: #163a61; border-color: #163a61; }
+    .hz-demo .hz-secondary {
+      background: var(--panel);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+    }
+    .hz-demo .hz-secondary:hover { background: #eef2f6; }
+    .hz-demo .hz-right-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-left: auto;
+      align-self: center;
+    }
+
+    .hz-demo .hz-message {
+      min-height: 1.3em;
+      font-size: 13px;
+      color: #1f5132;
+      margin: 4px 0 4px;
+    }
+    .hz-demo .count {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+
+    .hz-demo .board-scroll {
+      overflow-x: auto;
+      padding: 0 0 12px;
+      scrollbar-width: thin;
+      scrollbar-color: #8b9bb0 #edf2f7;
+    }
+    .hz-demo .board {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(195px, 1fr));
+      gap: 10px;
+      min-width: 1220px;
+    }
+    .hz-demo .column {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px;
+      min-height: 190px;
+    }
+    .hz-demo .column h2 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      margin: 0 0 10px !important;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e4e9f0;
+      color: var(--ink) !important;
+    }
+    .hz-demo .total {
+      font-family: var(--mono);
+      background: #e5ebf2;
+      border-radius: 4px;
+      padding: 1px 6px;
+      color: #2c3e52;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .hz-demo .person {
+      width: 100%;
+      text-align: left;
+      display: block;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      margin: 0 0 8px;
+      padding: 10px 11px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .hz-demo .person:hover {
+      border-color: var(--accent);
+      background: #fbfdff;
+    }
+    .hz-demo .person strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .hz-demo .person .role-line {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+    .hz-demo .flag-tag {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 6px;
+      border-radius: 3px;
+      border: 1px solid transparent;
+    }
+    .hz-demo .flag-missing {
+      background: #fef7ec;
+      border-color: #ecd6b0;
+      color: #7c4a03;
+    }
+    .hz-demo .flag-unmet {
+      background: #fdf2f2;
+      border-color: #efcaca;
+      color: #8b1e1e;
+    }
+    .hz-demo .flag-ok {
+      background: #edf6f0;
+      border-color: #c5e0ce;
+      color: #1f5132;
+    }
+    .hz-demo .empty {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 6px 2px;
+      margin: 0;
+    }
+
+    .hz-demo .hz-design {
+      margin: 22px 0 14px;
+      padding: 18px 20px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+    .hz-demo .hz-design h2 {
+      font-size: 16px !important;
+      font-weight: 600 !important;
+      color: var(--ink) !important;
+      margin: 0 0 12px !important;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e6ebf0;
+    }
+    .hz-demo .hz-design-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .hz-demo .hz-design-list section { min-width: 0; }
+    .hz-demo .hz-design-list h3 {
+      font-size: 14px !important;
+      font-weight: 600 !important;
+      color: var(--ink) !important;
+      margin: 0 0 6px !important;
+    }
+    .hz-demo .hz-design-list p {
+      font-size: 13px;
+      line-height: 1.65;
+      color: #2c343e;
+      margin: 0 0 8px;
+    }
+    .hz-demo .footnote {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 6px 0;
+    }
+
+    .hz-demo dialog {
+      max-width: 540px;
+      width: calc(100% - 32px);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 20px 22px;
+      background: var(--panel);
+      color: var(--ink);
+      box-shadow: 0 16px 40px rgba(15, 23, 34, 0.2);
+    }
+    .hz-demo dialog::backdrop { background: rgba(15, 23, 34, 0.45); }
+    .hz-demo dialog h2 {
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+    .hz-demo .detail-grid {
+      display: grid;
+      grid-template-columns: 115px 1fr;
+      gap: 5px 12px;
+      font-size: 13px;
+      margin: 0 0 14px;
+    }
+    .hz-demo .detail-grid dt { color: var(--muted); }
+    .hz-demo .detail-grid dd { margin: 0; font-weight: 500; }
+
+    .hz-demo .criteria-box {
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--bg);
+      padding: 10px 12px;
+      margin: 12px 0;
+    }
+    .hz-demo .criteria-box h3 {
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      margin: 0 0 8px !important;
+    }
+    .hz-demo .criteria-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .hz-demo .criteria-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 6px 9px;
+    }
+    .hz-demo .criteria-warn {
+      font-size: 12px;
+      color: #7c4a03;
+      background: #fef7ec;
+      border: 1px solid #ecd6b0;
+      border-radius: 4px;
+      padding: 7px 10px;
+      margin: 10px 0 0;
+    }
+
+    .hz-demo .hz-stage-control {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+      margin: 14px 0 10px;
+      flex-wrap: wrap;
+    }
+    .hz-demo .hz-stage-control label { flex: 1 1 160px; }
+    .hz-demo .hz-stage-control[hidden] { display: none; }
+    .hz-demo .hz-history-title {
+      font-size: 14px !important;
+      font-weight: 600 !important;
+      margin: 14px 0 6px !important;
+    }
+    .hz-demo .hz-history {
+      padding-left: 18px;
+      margin: 0;
+      max-height: 150px;
+      overflow: auto;
+    }
+    .hz-demo .hz-history li {
+      font-size: 12px;
+      margin: 5px 0;
+      color: var(--muted);
+    }
+    .hz-demo .dialog-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+    .hz-demo .close {
+      background: var(--panel);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: 5px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .hz-demo .close:hover { background: #eef2f6; }
+
+    @media (max-width: 740px) {
+      .hz-demo .toolbar { display: block; }
+      .hz-demo .controls { margin-top: 10px; }
+      .hz-demo .controls label { flex: 1 1 140px; }
+      .hz-demo input[type="search"] { max-width: 100%; width: 100%; }
+      .hz-demo .hz-design-list { grid-template-columns: 1fr; }
+      .hz-demo .hero { padding: 16px; }
+    }
   </style>
+
   <header class="hero">
-    <div class="eyebrow">Hong Zhan · Candidate Screening Workspace</div>
-    <h1 id="hz-demo-heading">Recruitment management workspace</h1>
-    <p>A candidate screening pipeline across six hiring stages, from initial application through final decision. The workflow is informed by running recruitment operations at Zero Point HR in Wuhan and by usability sessions on candidate review interfaces.</p>
-    <p><strong>Try this:</strong> Select an applicant in <strong>Screening</strong>, choose <strong>Interview</strong>, and click <strong>Save transition</strong> to inspect the updated stage history. Sample records are stored locally in your browser.</p>
+    <p class="hero-meta">Hong Zhan · Undergraduate Research Prototype (2020–2021) · Rebuilt in Spring Boot &amp; MySQL (2026)</p>
+    <h1 id="hz-demo-heading">Screening Transparency and Human Review — Interactive Demo</h1>
+    <p>Browser prototype of a six-stage candidate review workflow with explicit role criteria and missing-field indicators, informed by first-hand recruitment operations at Zero Point HR in Wuhan and think-aloud usability sessions with eight reviewers.</p>
+    <p class="hero-cue">Select an applicant in Screening to inspect role criteria, missing fields, and transition rules, then choose Interview and save to log the change.</p>
   </header>
-  <p class="notice"><strong>Browser workspace.</strong> Changes are saved in this browser's <code>localStorage</code>, and “Reset demo” restores the initial 14 sample records. See the <a href="{{ '/research/recruitment-system/' | relative_url }}">case study</a> and <a href="https://github.com/ivyhongzhan/recruitment-management-system">Java, Spring Boot, and MySQL repository</a> for the full server implementation and integration tests.</p>
-  <div class="metrics" aria-label="Snapshot metrics">
-    <div class="metric"><div class="value" id="hz-positions">4</div><div class="label">Job openings</div></div>
-    <div class="metric"><div class="value" id="hz-total">14</div><div class="label">Applications</div></div>
-    <div class="metric"><div class="value" id="hz-active">0</div><div class="label">Applications in progress</div></div>
-    <div class="metric"><div class="value">6</div><div class="label">Workflow stages</div></div>
+
+  <p class="notice"><strong>Client-side prototype.</strong> Sample records and event logs are stored in browser <code>localStorage</code> (“Reset demo” restores the initial 14 records). For server-side stage validation, persistence, and MySQL 8.4 integration tests, see the <a href="{{ '/research/recruitment-system/' | relative_url }}">case study</a> and <a href="https://github.com/ivyhongzhan/recruitment-management-system">Spring Boot &amp; MySQL repository</a>.</p>
+
+  <div class="metrics" aria-label="Pipeline summary">
+    <div class="metric"><span class="value" id="hz-positions">4</span><span class="label">openings</span></div>
+    <div class="metric"><span class="value" id="hz-total">14</span><span class="label">applications</span></div>
+    <div class="metric"><span class="value" id="hz-active">0</span><span class="label">in progress</span></div>
+    <div class="metric metric-flag"><span class="value" id="hz-flagged">0</span><span class="label">with missing fields or flags</span></div>
+    <div class="metric"><span class="value">6</span><span class="label">workflow stages</span></div>
   </div>
+
   <div class="toolbar">
-    <div><strong>Candidate pipeline</strong><div class="footnote">Click an applicant card to see its history and move it to another stage. Scroll sideways to see all six stages.</div></div>
+    <div class="toolbar-title">
+      <strong>Candidate review board</strong>
+      <div class="footnote">Click any applicant to inspect role criteria, missing fields, and transition history. Scroll horizontally to view all six stages.</div>
+    </div>
     <div class="controls">
-      <label for="hz-search">Search applicants<input id="hz-search" type="search" autocomplete="off" placeholder="e.g. Alex Rivera"></label>
-      <label for="hz-job">Filter position<select id="hz-job"><option value="">All positions</option></select></label>
+      <label for="hz-search">Search<input id="hz-search" type="search" autocomplete="off" placeholder="Name or position"></label>
+      <label for="hz-job">Position<select id="hz-job"><option value="">All positions</option></select></label>
+      <label for="hz-flag-filter">Review flags
+        <select id="hz-flag-filter">
+          <option value="all">All applications</option>
+          <option value="flagged">Missing fields or mismatches</option>
+          <option value="complete">All criteria met</option>
+        </select>
+      </label>
     </div>
   </div>
+
   <div class="hz-actions" aria-label="Workspace actions">
     <details class="hz-creator">
       <summary>Add sample applicant</summary>
       <form id="hz-add-person" class="hz-form">
-        <label for="hz-new-name">Applicant display name<input id="hz-new-name" name="name" type="text" maxlength="70" minlength="2" required placeholder="e.g. Robin Carter" autocomplete="off"></label>
-        <label for="hz-new-role">Job opening<select id="hz-new-role" name="job" required></select></label>
+        <label for="hz-new-name">Applicant name<input id="hz-new-name" name="name" type="text" maxlength="70" minlength="2" required placeholder="e.g. Hannah Brooks" autocomplete="off"></label>
+        <label for="hz-new-role">Position<select id="hz-new-role" name="job" required></select></label>
         <button type="submit" class="hz-primary">Add applicant</button>
       </form>
     </details>
@@ -87,66 +523,94 @@ description: "Interactive candidate pipeline across six hiring stages with local
       </form>
     </details>
     <div class="hz-right-actions">
-      <button id="hz-export" type="button" class="hz-secondary">Export local JSON</button>
+      <button id="hz-export" type="button" class="hz-secondary">Export JSON</button>
       <button id="hz-reset" type="button" class="hz-secondary">Reset demo</button>
     </div>
   </div>
+
   <p id="hz-message" class="hz-message" role="status" aria-live="polite"></p>
   <p class="count" id="hz-count" role="status" aria-live="polite"></p>
-  <div class="hz-board-hint" aria-hidden="true">Scroll → Offer · Hired · Rejected</div>
-  <div class="board-scroll" tabindex="0" aria-label="Horizontally scrollable hiring board"><div id="hz-board" class="board"></div></div>
+  <div class="board-scroll" tabindex="0" aria-label="Horizontally scrollable six-stage review board"><div id="hz-board" class="board"></div></div>
+
   <section class="hz-design" aria-labelledby="hz-design-heading">
     <h2 id="hz-design-heading">Design notes</h2>
     <div class="hz-design-list">
       <section>
-        <h3>1. Six ordered stages</h3>
-        <p>Each application sits in one current stage with a clear next step (Applied, Screening, Interview, Offer, Hired, or Rejected).</p>
+        <h3>Think-aloud usability study (N = 8, 2020–2021)</h3>
+        <p>In think-aloud sessions with eight reviewers evaluating sample candidate files, participants in plain list views frequently missed blank application fields or misapplied role-specific requirements under time pressure.</p>
+        <p>The redesigned interface surfaces explicit screening criteria and missing-field cues directly on each board card and inside the review modal so incomplete records are caught before advancing a candidate.</p>
       </section>
       <section>
-        <h3>2. Stage history per record</h3>
-        <p>Every stage transition is logged with a timestamp inside the applicant detail panel while keeping board cards compact.</p>
-      </section>
-      <section>
-        <h3>3. Pipeline overview counts</h3>
-        <p>Column badges show active counts at each stage and update immediately as you filter by role or search by name.</p>
+        <h3>Six-stage validation &amp; audit trail (2026 rebuild)</h3>
+        <p>Applications move across six ordered stages (<code>Applied</code>, <code>Screening</code>, <code>Interview</code>, <code>Offer</code>, <code>Hired</code>, <code>Rejected</code>) with terminal-state locks and an append-only operation-event log.</p>
+        <p>The full <a href="https://github.com/ivyhongzhan/recruitment-management-system">Java, Spring Boot, and MySQL 8.4 implementation</a> enforces duplicate-application checks, closed-opening guards, and optimistic locking on the server with automated integration tests.</p>
       </section>
     </div>
   </section>
-  <p class="footnote">Stage badges reflect current counts in the selected view. The <a href="https://github.com/ivyhongzhan/recruitment-management-system">Spring Boot and MySQL implementation</a> enforces transition rules and logs events on the server.</p>
+
+  <p class="footnote">Stage counts reflect the active filters. All sample records are synthetic.</p>
   <p><a href="{{ '/research/recruitment-system/' | relative_url }}">Case study</a> · <a href="{{ '/research/' | relative_url }}">Research overview</a> · <a href="{{ '/' | relative_url }}">Home</a> · <a href="https://github.com/ivyhongzhan">GitHub</a></p>
+
   <dialog id="hz-details" aria-labelledby="hz-detail-heading">
     <h2 id="hz-detail-heading">Application detail</h2>
     <dl class="detail-grid" id="hz-detail-body"></dl>
+    <div class="criteria-box">
+      <h3>Explicit screening criteria</h3>
+      <ul id="hz-criteria-list" class="criteria-list"></ul>
+      <p id="hz-criteria-warn" class="criteria-warn" hidden></p>
+    </div>
     <div class="hz-stage-control" id="hz-stage-controls">
-      <label for="hz-next">Change stage<select id="hz-next"></select></label>
+      <label for="hz-next">Next stage<select id="hz-next"></select></label>
+      <label for="hz-note">Reviewer note (optional)<input id="hz-note" type="text" maxlength="120" placeholder="e.g. Follow up on missing portfolio" autocomplete="off"></label>
       <button type="button" id="hz-update" class="hz-primary">Save transition</button>
     </div>
-    <h3 class="hz-history-title">Transition history</h3>
+    <h3 class="hz-history-title">Operation-event history</h3>
     <ol id="hz-history" class="hz-history"></ol>
-    <form method="dialog"><button class="close">Close</button></form>
+    <form method="dialog" class="dialog-footer"><button class="close">Close</button></form>
   </dialog>
+
   <script>
   (() => {
     "use strict";
     const storageKey = "hong-zhan-recruitment-workflow-demo-v2";
     const stages = ["Applied", "Screening", "Interview", "Offer", "Hired", "Rejected"];
-    const seedJobs = ["Product Design Researcher", "Data Analyst", "Frontend Engineer", "Community Operations Associate"];
-    const sample = [
-      ["Alex Rivera",0,1],["Morgan Chen",0,2],["Sam Taylor",0,0],["Casey Patel",0,3],
-      ["Jordan Lee",1,0],["Riley Kim",1,1],["Avery Thompson",1,4],["Drew Nguyen",1,5],
-      ["Jamie Park",2,2],["Charlie Brown",2,1],["Taylor Brooks",2,0],
-      ["Reese Davis",3,0],["Blair Wilson",3,2],["Skylar James",3,5]
+    const defaultCriteria = ["Resume & work dates", "Role-specific work sample", "Availability confirmed"];
+    const seedJobs = [
+      { id: 0, title: "UX Research Assistant", criteria: ["Portfolio / study sample", "Qualitative methods experience", "Availability confirmed"] },
+      { id: 1, title: "Data Analyst", criteria: ["SQL / Python work sample", "1+ yr analytics coursework or work", "Resume dates complete"] },
+      { id: 2, title: "Frontend Developer", criteria: ["GitHub / code sample", "React or TypeScript experience", "Availability confirmed"] },
+      { id: 3, title: "Operations Coordinator", criteria: ["Relevant internship or role", "Writing sample attached", "Work location confirmed"] }
     ];
+    // checks: "met" | "missing" | "unmet"
+    const sample = [
+      ["Lin Wei", 0, 1, ["missing", "met", "met"]],
+      ["Hannah Brooks", 0, 2, ["met", "met", "met"]],
+      ["David Okafor", 0, 0, ["met", "missing", "met"]],
+      ["Priya Nair", 0, 3, ["met", "met", "met"]],
+      ["Kevin Morales", 1, 0, ["missing", "met", "missing"]],
+      ["Sofia Lind", 1, 1, ["met", "unmet", "met"]],
+      ["Marcus Grant", 1, 4, ["met", "met", "met"]],
+      ["Yuki Sato", 1, 5, ["met", "unmet", "met"]],
+      ["Rachel Cho", 2, 2, ["met", "met", "met"]],
+      ["Daniel Ortiz", 2, 1, ["missing", "met", "met"]],
+      ["Nadia Hassan", 2, 0, ["met", "met", "missing"]],
+      ["Claire Bennett", 3, 0, ["met", "missing", "met"]],
+      ["Tomás Vega", 3, 2, ["met", "met", "met"]],
+      ["Grace Park", 3, 5, ["unmet", "met", "met"]]
+    ];
+
     const seed = () => ({
-      jobs: seedJobs.map((title,id) => ({id,title})),
-      people: sample.map(([name,job,stage],i) => ({id:i+1,name,job,stage})),
+      jobs: seedJobs.map((j) => ({ id: j.id, title: j.title, criteria: j.criteria.slice() })),
+      people: sample.map(([name, job, stage, checks], i) => ({ id: i + 1, name, job, stage, checks: checks.slice() })),
       events: [],
-      nextPersonId: sample.length+1,
+      nextPersonId: sample.length + 1,
       nextJobId: seedJobs.length
     });
+
     const byId = (id) => document.getElementById(id);
     const search = byId("hz-search");
     const jobFilter = byId("hz-job");
+    const flagFilter = byId("hz-flag-filter");
     const addRole = byId("hz-new-role");
     const board = byId("hz-board");
     const count = byId("hz-count");
@@ -155,22 +619,43 @@ description: "Interactive candidate pipeline across six hiring stages with local
     let selectedId = null;
     let storeAvailable = true;
 
+    function normalizeJob(j) {
+      return {
+        id: j.id,
+        title: j.title,
+        criteria: Array.isArray(j.criteria) && j.criteria.length ? j.criteria : defaultCriteria.slice()
+      };
+    }
+
+    function normalizePerson(p, jobs) {
+      const job = jobs.find((j) => j.id === p.job);
+      const len = job ? job.criteria.length : 3;
+      const checks = Array.isArray(p.checks) && p.checks.length === len
+        ? p.checks
+        : Array(len).fill("missing");
+      return { id: p.id, name: p.name, job: p.job, stage: p.stage, checks };
+    }
+
     function load() {
       try {
         const raw = localStorage.getItem(storageKey);
         if (!raw) return seed();
-        const data = JSON.parse(raw);
-        if (!data || !Array.isArray(data.jobs) || !Array.isArray(data.people) || !Array.isArray(data.events)) throw Error("invalid data");
-        const uniqueIds = new Set(data.people.map(p=>p.id));
-        if (uniqueIds.size !== data.people.length) throw Error("duplicate IDs");
-        if (!data.jobs.every(j=>Number.isInteger(j.id) && typeof j.title==="string") ||
-            !data.people.every(p=>Number.isInteger(p.id) && typeof p.name==="string" && Number.isInteger(p.job) && Number.isInteger(p.stage) && p.stage>=0 && p.stage<stages.length)) throw Error("invalid records");
-        const validJobs = new Set(data.jobs.map(j=>j.id));
-        if(!data.people.every(p=>validJobs.has(p.job))) throw Error("unknown job");
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.jobs) || !Array.isArray(parsed.people) || !Array.isArray(parsed.events)) throw Error("invalid data");
+        const uniqueIds = new Set(parsed.people.map((p) => p.id));
+        if (uniqueIds.size !== parsed.people.length) throw Error("duplicate IDs");
+        if (!parsed.jobs.every((j) => Number.isInteger(j.id) && typeof j.title === "string") ||
+            !parsed.people.every((p) => Number.isInteger(p.id) && typeof p.name === "string" && Number.isInteger(p.job) && Number.isInteger(p.stage) && p.stage >= 0 && p.stage < stages.length)) throw Error("invalid records");
+        const validJobs = new Set(parsed.jobs.map((j) => j.id));
+        if (!parsed.people.every((p) => validJobs.has(p.job))) throw Error("unknown job");
+        const jobs = parsed.jobs.map(normalizeJob);
+        const people = parsed.people.map((p) => normalizePerson(p, jobs));
         return {
-          jobs:data.jobs,people:data.people,events:data.events,
-          nextPersonId:Math.max(0,...data.people.map(p=>p.id))+1,
-          nextJobId:Math.max(-1,...data.jobs.map(j=>j.id))+1
+          jobs,
+          people,
+          events: parsed.events,
+          nextPersonId: Math.max(0, ...people.map((p) => p.id)) + 1,
+          nextJobId: Math.max(-1, ...jobs.map((j) => j.id)) + 1
         };
       } catch (error) {
         storeAvailable = false;
@@ -179,165 +664,263 @@ description: "Interactive candidate pipeline across six hiring stages with local
     }
     let data = load();
 
-    function announce(value) {message.textContent=value;}
+    function announce(value) { message.textContent = value; }
     function persist() {
       if (!storeAvailable) {
         announce("Changes are temporary: browser storage is unavailable.");
         return;
       }
       try {
-        localStorage.setItem(storageKey,JSON.stringify(data));
+        localStorage.setItem(storageKey, JSON.stringify(data));
       } catch (error) {
-        storeAvailable=false;
+        storeAvailable = false;
         announce("Browser storage is unavailable. Changes last only until this page is closed or refreshed.");
       }
     }
-    function jobTitle(id){return data.jobs.find(j=>j.id===id)?.title || "Unknown position";}
-    function option(value,label){const o=document.createElement("option");o.value=String(value);o.textContent=label;return o;}
-    function refreshJobs() {
-      const chosen=jobFilter.value;
-      jobFilter.replaceChildren(option("","All positions"));
-      addRole.replaceChildren();
-      for(const j of data.jobs){
-        jobFilter.append(option(j.id,j.title));
-        addRole.append(option(j.id,j.title));
-      }
-      if ([...jobFilter.options].some(o=>o.value===chosen))jobFilter.value=chosen;
+
+    function getJob(id) { return data.jobs.find((j) => j.id === id); }
+    function jobTitle(id) { return getJob(id)?.title || "Unknown position"; }
+    function option(value, label) {
+      const o = document.createElement("option");
+      o.value = String(value);
+      o.textContent = label;
+      return o;
     }
+
+    function summarizeFlags(p) {
+      const missing = p.checks.filter((c) => c === "missing").length;
+      const unmet = p.checks.filter((c) => c === "unmet").length;
+      return { missing, unmet, flagged: missing > 0 || unmet > 0 };
+    }
+
+    function refreshJobs() {
+      const chosen = jobFilter.value;
+      jobFilter.replaceChildren(option("", "All positions"));
+      addRole.replaceChildren();
+      for (const j of data.jobs) {
+        jobFilter.append(option(j.id, j.title));
+        addRole.append(option(j.id, j.title));
+      }
+      if ([...jobFilter.options].some((o) => o.value === chosen)) jobFilter.value = chosen;
+    }
+
     function render() {
       refreshJobs();
-      byId("hz-positions").textContent=String(data.jobs.length);
-      byId("hz-total").textContent=String(data.people.length);
-      byId("hz-active").textContent=String(data.people.filter(p=>p.stage<4).length);
-      const q=search.value.toLocaleLowerCase().trim();
-      const chosen=jobFilter.value;
-      const matches=data.people.filter(p=>(p.name.toLocaleLowerCase().includes(q)||jobTitle(p.job).toLocaleLowerCase().includes(q)) && (chosen===""||String(p.job)===chosen));
-      count.textContent="Showing "+matches.length+" of "+data.people.length+" application records.";
+      byId("hz-positions").textContent = String(data.jobs.length);
+      byId("hz-total").textContent = String(data.people.length);
+      byId("hz-active").textContent = String(data.people.filter((p) => p.stage < 4).length);
+      byId("hz-flagged").textContent = String(data.people.filter((p) => p.stage < 4 && summarizeFlags(p).flagged).length);
+
+      const q = search.value.toLocaleLowerCase().trim();
+      const chosen = jobFilter.value;
+      const flagMode = flagFilter.value;
+      const matches = data.people.filter((p) => {
+        const textOk = p.name.toLocaleLowerCase().includes(q) || jobTitle(p.job).toLocaleLowerCase().includes(q);
+        const jobOk = chosen === "" || String(p.job) === chosen;
+        const { flagged } = summarizeFlags(p);
+        const flagOk = flagMode === "all" || (flagMode === "flagged" ? flagged : !flagged);
+        return textOk && jobOk && flagOk;
+      });
+      count.textContent = "Showing " + matches.length + " of " + data.people.length + " application records.";
       board.replaceChildren();
-      stages.forEach((stage,index)=>{
-        const section=document.createElement("section");
-        section.className="column";
-        section.setAttribute("aria-label",stage+" applications");
-        const heading=document.createElement("h2");
-        heading.textContent=stage;
-        const badge=document.createElement("span");
-        badge.className="total";
-        const rows=matches.filter(p=>p.stage===index);
-        badge.textContent=String(rows.length);
+
+      stages.forEach((stage, index) => {
+        const section = document.createElement("section");
+        section.className = "column";
+        section.setAttribute("aria-label", stage + " applications");
+        const heading = document.createElement("h2");
+        heading.textContent = stage;
+        const badge = document.createElement("span");
+        badge.className = "total";
+        const rows = matches.filter((p) => p.stage === index);
+        badge.textContent = String(rows.length);
         heading.append(badge);
         section.append(heading);
-        if(!rows.length){const empty=document.createElement("p");empty.className="empty";empty.textContent="No matching applications";section.append(empty);}
-        for(const p of rows){
-          const button=document.createElement("button");
-          button.type="button";button.className="person";
-          const name=document.createElement("strong");name.textContent=p.name;
-          const role=document.createElement("span");role.textContent=jobTitle(p.job);
-          button.append(name,role);
-          button.addEventListener("click",()=>show(p.id));
+        if (!rows.length) {
+          const empty = document.createElement("p");
+          empty.className = "empty";
+          empty.textContent = "No matching records";
+          section.append(empty);
+        }
+        for (const p of rows) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "person";
+          const name = document.createElement("strong");
+          name.textContent = p.name;
+          const role = document.createElement("span");
+          role.className = "role-line";
+          role.textContent = jobTitle(p.job);
+          const { missing, unmet } = summarizeFlags(p);
+          const tag = document.createElement("span");
+          if (unmet > 0) {
+            tag.className = "flag-tag flag-unmet";
+            tag.textContent = unmet === 1 ? "1 rule mismatch" : unmet + " rule mismatches";
+          } else if (missing > 0) {
+            tag.className = "flag-tag flag-missing";
+            tag.textContent = missing === 1 ? "1 missing field" : missing + " missing fields";
+          } else {
+            tag.className = "flag-tag flag-ok";
+            tag.textContent = "Criteria met (" + p.checks.length + "/" + p.checks.length + ")";
+          }
+          button.append(name, role, tag);
+          button.addEventListener("click", () => show(p.id));
           section.append(button);
         }
         board.append(section);
       });
     }
+
     function allowedNext(current) {
-      if(current===4||current===5)return [];
-      const result=[5];
-      if(current<4)result.unshift(current+1);
+      if (current === 4 || current === 5) return [];
+      const result = [5];
+      if (current < 4) result.unshift(current + 1);
       return result;
     }
+
     function show(id) {
-      const p=data.people.find(person=>person.id===id);
-      if(!p)return;
-      selectedId=p.id;
-      byId("hz-detail-heading").textContent=p.name;
-      const details=byId("hz-detail-body");
+      const p = data.people.find((person) => person.id === id);
+      if (!p) return;
+      selectedId = p.id;
+      byId("hz-detail-heading").textContent = p.name;
+      const details = byId("hz-detail-body");
       details.replaceChildren();
-      const values=[
-        ["Application", "#"+p.id],
-        ["Position",jobTitle(p.job)],
-        ["Current stage",stages[p.stage]],
-        ["Stage options",allowedNext(p.stage).map(i=>stages[i]).join(" or ") || "Terminal state"]
+      const values = [
+        ["Application", "#" + p.id],
+        ["Position", jobTitle(p.job)],
+        ["Current stage", stages[p.stage]],
+        ["Allowed next", allowedNext(p.stage).map((i) => stages[i]).join(" or ") || "Terminal state"]
       ];
-      values.forEach(([key,val])=>{
-        const dt=document.createElement("dt");dt.textContent=key;
-        const dd=document.createElement("dd");dd.textContent=val;
-        details.append(dt,dd);
+      values.forEach(([key, val]) => {
+        const dt = document.createElement("dt"); dt.textContent = key;
+        const dd = document.createElement("dd"); dd.textContent = val;
+        details.append(dt, dd);
       });
-      const next=byId("hz-next");
-      next.replaceChildren();
-      for(const target of allowedNext(p.stage))next.append(option(target,stages[target]));
-      byId("hz-update").disabled=!next.options.length;
-      const controls=byId("hz-stage-controls");
-      controls.hidden=!next.options.length;
-      const history=byId("hz-history");
-      history.replaceChildren();
-      const events=data.events.filter(event=>event.applicationId===p.id).slice().reverse();
-      if(!events.length){
-        const li=document.createElement("li");li.textContent="No local stage changes recorded.";history.append(li);
+
+      const job = getJob(p.job);
+      const criteria = job ? job.criteria : defaultCriteria;
+      const list = byId("hz-criteria-list");
+      list.replaceChildren();
+      criteria.forEach((label, idx) => {
+        const status = p.checks[idx] || "missing";
+        const li = document.createElement("li");
+        const text = document.createElement("span");
+        text.textContent = label;
+        const pill = document.createElement("span");
+        if (status === "met") {
+          pill.className = "flag-tag flag-ok";
+          pill.textContent = "Met";
+        } else if (status === "unmet") {
+          pill.className = "flag-tag flag-unmet";
+          pill.textContent = "Does not meet";
+        } else {
+          pill.className = "flag-tag flag-missing";
+          pill.textContent = "Missing field";
+        }
+        pill.style.marginTop = "0";
+        li.append(text, pill);
+        list.append(li);
+      });
+
+      const { missing, unmet } = summarizeFlags(p);
+      const warn = byId("hz-criteria-warn");
+      if ((missing > 0 || unmet > 0) && p.stage < 4) {
+        const parts = [];
+        if (missing > 0) parts.push(missing + " missing field" + (missing > 1 ? "s" : ""));
+        if (unmet > 0) parts.push(unmet + " rule mismatch" + (unmet > 1 ? "es" : ""));
+        warn.textContent = "Review flag: " + parts.join(" and ") + ". Document any exception in the reviewer note before advancing.";
+        warn.hidden = false;
       } else {
-        for(const event of events){
-          const li=document.createElement("li");
-          li.textContent=event.date+" · "+stages[event.from]+" → "+stages[event.to];
+        warn.hidden = true;
+      }
+
+      const next = byId("hz-next");
+      next.replaceChildren();
+      for (const target of allowedNext(p.stage)) next.append(option(target, stages[target]));
+      byId("hz-update").disabled = !next.options.length;
+      byId("hz-stage-controls").hidden = !next.options.length;
+      byId("hz-note").value = "";
+
+      const history = byId("hz-history");
+      history.replaceChildren();
+      const events = data.events.filter((event) => event.applicationId === p.id).slice().reverse();
+      if (!events.length) {
+        const li = document.createElement("li");
+        li.textContent = "No stage transitions logged in this session.";
+        history.append(li);
+      } else {
+        for (const event of events) {
+          const li = document.createElement("li");
+          li.textContent = event.date + " · " + stages[event.from] + " → " + stages[event.to] + (event.note ? " (" + event.note + ")" : "");
           history.append(li);
         }
       }
-      if(!dialog.open)dialog.showModal();
+      if (!dialog.open) dialog.showModal();
     }
-    byId("hz-add-person").addEventListener("submit",(event)=>{
+
+    byId("hz-add-person").addEventListener("submit", (event) => {
       event.preventDefault();
-      const name=byId("hz-new-name").value.trim().replace(/\s+/g," ");
-      const jobId=Number(addRole.value);
-      if(name.length<2||name.length>70||!data.jobs.some(j=>j.id===jobId)){
-        announce("Enter a name (2 to 70 characters) and choose an existing job.");return;
+      const name = byId("hz-new-name").value.trim().replace(/\s+/g, " ");
+      const jobId = Number(addRole.value);
+      const job = getJob(jobId);
+      if (name.length < 2 || name.length > 70 || !job) {
+        announce("Enter a name (2 to 70 characters) and choose an existing position."); return;
       }
-      if(data.people.some(p=>p.job===jobId&&p.name.toLocaleLowerCase()===name.toLocaleLowerCase())){
-        announce("An application with that name and job already exists.");return;
+      if (data.people.some((p) => p.job === jobId && p.name.toLocaleLowerCase() === name.toLocaleLowerCase())) {
+        announce("An application with that name and position already exists."); return;
       }
-      data.people.push({id:data.nextPersonId++,name,job:jobId,stage:0});
-      persist();render();
+      data.people.push({ id: data.nextPersonId++, name, job: jobId, stage: 0, checks: Array(job.criteria.length).fill("missing") });
+      persist(); render();
       byId("hz-add-person").reset();
-      announce("Added an application for "+name+". Open its card to change its stage.");
+      announce("Added " + name + " under Applied (criteria marked missing until reviewed).");
     });
-    byId("hz-add-job").addEventListener("submit",(event)=>{
+
+    byId("hz-add-job").addEventListener("submit", (event) => {
       event.preventDefault();
-      const title=byId("hz-new-job").value.trim().replace(/\s+/g," ");
-      if(title.length<3||title.length>80){announce("Enter a job title of 3 to 80 characters.");return;}
-      if(data.jobs.some(j=>j.title.toLocaleLowerCase()===title.toLocaleLowerCase())){announce("That job opening already exists.");return;}
-      data.jobs.push({id:data.nextJobId++,title});
-      persist();render();
+      const title = byId("hz-new-job").value.trim().replace(/\s+/g, " ");
+      if (title.length < 3 || title.length > 80) { announce("Enter a job title of 3 to 80 characters."); return; }
+      if (data.jobs.some((j) => j.title.toLocaleLowerCase() === title.toLocaleLowerCase())) { announce("That job opening already exists."); return; }
+      data.jobs.push({ id: data.nextJobId++, title, criteria: defaultCriteria.slice() });
+      persist(); render();
       byId("hz-add-job").reset();
-      announce("Created job opening: "+title);
+      announce("Created job opening: " + title);
     });
-    byId("hz-update").addEventListener("click",()=>{
-      const p=data.people.find(person=>person.id===selectedId);
-      if(!p)return;
-      const to=Number(byId("hz-next").value);
-      if(!allowedNext(p.stage).includes(to)){announce("Invalid stage transition.");return;}
-      const from=p.stage;
-      p.stage=to;
-      data.events.push({applicationId:p.id,from,to,date:new Date().toLocaleString()});
-      persist();render();show(p.id);
-      announce("Saved stage change: "+stages[from]+" → "+stages[to]+".");
+
+    byId("hz-update").addEventListener("click", () => {
+      const p = data.people.find((person) => person.id === selectedId);
+      if (!p) return;
+      const to = Number(byId("hz-next").value);
+      if (!allowedNext(p.stage).includes(to)) { announce("Invalid stage transition."); return; }
+      const from = p.stage;
+      const note = byId("hz-note").value.trim();
+      p.stage = to;
+      data.events.push({ applicationId: p.id, from, to, note, date: new Date().toLocaleString() });
+      persist(); render(); show(p.id);
+      announce("Saved transition: " + stages[from] + " → " + stages[to] + ".");
     });
-    byId("hz-export").addEventListener("click",()=>{
-      const payload=JSON.stringify({description:"Fictional local recruitment demo",jobs:data.jobs,applications:data.people,localChanges:data.events},null,2);
-      const blob=new Blob([payload],{type:"application/json"});
-      const url=URL.createObjectURL(blob);
-      const a=document.createElement("a");
-      a.href=url;a.download="recruitment-demo-local-data.json";
-      document.body.append(a);a.click();a.remove();
-      setTimeout(()=>URL.revokeObjectURL(url),1500);
-      announce("Exported the local fictional dataset.");
+
+    byId("hz-export").addEventListener("click", () => {
+      const payload = JSON.stringify({ description: "Synthetic local recruitment review dataset", jobs: data.jobs, applications: data.people, localChanges: data.events }, null, 2);
+      const blob = new Blob([payload], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "recruitment-demo-local-data.json";
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      announce("Exported local JSON dataset.");
     });
-    byId("hz-reset").addEventListener("click",()=>{
-      if(!confirm("Reset this browser's fictional applicants, jobs and stage history?"))return;
-      data=seed();persist();
-      search.value="";jobFilter.value="";
-      render();announce("The fictional example dataset has been restored.");
+
+    byId("hz-reset").addEventListener("click", () => {
+      if (!confirm("Reset local applicants, openings, and event history to the initial 14 sample records?")) return;
+      data = seed(); persist();
+      search.value = ""; jobFilter.value = ""; flagFilter.value = "all";
+      render(); announce("Restored the initial 14 sample records.");
     });
-    search.addEventListener("input",render);
-    jobFilter.addEventListener("change",render);
-    if(!storeAvailable)announce("Saved browser data was unavailable or invalid. Showing a fresh demo.");
+
+    search.addEventListener("input", render);
+    jobFilter.addEventListener("change", render);
+    flagFilter.addEventListener("change", render);
+    if (!storeAvailable) announce("Saved browser data was unavailable or invalid. Showing a fresh demo.");
     render();
   })();
   </script>
