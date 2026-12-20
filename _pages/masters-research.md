@@ -1,12 +1,12 @@
 ---
 layout: page
-title: "Making Information Actionable: Articulation Work Among Chinese Students at a UK University"
+title: "Making Information Actionable Across Platforms, Institutions, and Peer Networks: Articulation Work Among Chinese International Students"
 permalink: /research/masters/
 nav: false
-description: "Making Information Actionable: Articulation Work Among Chinese Students at a UK University."
+description: "Making Information Actionable Across Platforms, Institutions, and Peer Networks: Articulation Work Among Chinese International Students."
 ---
 
-## Making Information Actionable: Articulation Work Among Chinese Students at a UK University
+## Making Information Actionable Across Platforms, Institutions, and Peer Networks: Articulation Work Among Chinese International Students
 
 **Hong Zhan**<br>
 _Under review at PACM HCI (CSCW)_

@@ -16,7 +16,7 @@ Audits a public archive of **230,567 Reddit posts** across **39 subreddits** lab
 
 ---
 
-## Making Information Actionable: Articulation Work Among Chinese Students at a UK University
+## Making Information Actionable Across Platforms, Institutions, and Peer Networks: Articulation Work Among Chinese International Students
 
 **Hong Zhan · Under review at PACM HCI (CSCW), 2026**
 
