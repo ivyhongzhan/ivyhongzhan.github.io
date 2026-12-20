@@ -69,7 +69,7 @@ I work in human computer interaction, information science, and computational soc
       </a>
     </div>
     <div class="hz-paper-info">
-      <a class="hz-paper-title" href="{{ '/research/masters/' | relative_url }}">Making Information Actionable Across Platforms, Institutions, and Peer Networks: Articulation Work Among Chinese International Students</a>
+      <a class="hz-paper-title" href="{{ '/research/masters/' | relative_url }}">Making Information Actionable: Articulation Work Among Chinese Students at a UK University</a>
       <div class="hz-paper-authors"><strong>Hong Zhan</strong></div>
       <div class="hz-paper-venue">Under review at PACM HCI (CSCW), 2026</div>
       <div class="hz-paper-links">
