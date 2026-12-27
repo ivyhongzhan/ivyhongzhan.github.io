@@ -3,7 +3,7 @@ layout: academic-home
 title: About
 permalink: /
 nav: false
-description: Academic website of Hong (Ivy) Zhan, featuring research in human computer interaction, information science, and computational social science.
+description: Academic website of Hong (Ivy) Zhan, featuring research in Human–AI Interaction (HAI) and AI Evaluation, particularly trust and human decision-making.
 ---
 
 ## About
@@ -20,7 +20,7 @@ Before focusing on research, I worked as a Strategy Analyst at TikTok Shop in Lo
 
 ## Research
 
-I work in human computer interaction, information science, and computational social science. I study how people judge trust in generative AI and online information, and how we can measure those behaviors reliably at scale. Representative papers are <span class="hz-paper-highlight-key">highlighted</span>.
+I work at the intersection of Human–AI Interaction (HAI) and AI Evaluation, focusing on trust, human decision-making, and reliable measurement at scale. Representative papers are <span class="hz-paper-highlight-key">highlighted</span>.
 
 <style>
 .hz-paper-highlight-key{background:#fdf8d8;padding:1px 6px;border-radius:3px}

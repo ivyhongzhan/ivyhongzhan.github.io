@@ -3,7 +3,7 @@ layout: page
 title: Research
 permalink: /research/
 nav: false
-description: Research in human computer interaction, information science, and computational social science.
+description: Research in Human–AI Interaction (HAI) and AI Evaluation, focusing on trust and human decision-making.
 ---
 
 ## How LLM Labels Change Comparisons of Trust Discourse Across Reddit Communities

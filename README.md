@@ -1,10 +1,14 @@
 # Hong (Ivy) Zhan
 
-**Human Computer Interaction · Information Science · Computational Social Science**
+**Human–AI Interaction (HAI) · AI Evaluation · Trust & Decision-Making**
 
 Academic website: [https://ivyhongzhan.github.io/](https://ivyhongzhan.github.io/)
 
-I study how people evaluate online information and generative AI, and how researchers can measure those behaviors reliably at scale. My work combines computational text analysis, qualitative interviews, and interactive system design.
+Hi! My name is Hong, and you are very welcome to call me **Ivy**.
+
+My research lies at the intersection of **Human–AI Interaction (HAI)** and **AI Evaluation**, with a particular focus on trust and human decision-making. I am especially interested in Large Language Models (LLMs), Agentic AI, and Multimodal AI, aiming to build reliable AI systems that empower people to make better decisions in real-world settings.
+
+Methodologically, my work bridges computational analysis, Natural Language Processing (NLP), qualitative interviews, and interactive system design. I hold an MSc in Social Media and Management from the University of York, UK, and a BEng in Computer Science and Technology.
 
 ## Research & Projects
 
