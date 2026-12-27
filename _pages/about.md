@@ -8,7 +8,11 @@ description: Academic website of Hong (Ivy) Zhan, featuring research in human co
 
 ## About
 
-Hi, I’m Ivy. I study AI, information systems, and human behavior. I hold an MSc in Social Media and Management from the University of York and a BEng in Computer Science and Technology. My work combines computational analysis, qualitative interviews, and interactive system design to study how people evaluate and act on online information and generative AI.
+Hi! My name is Hong, and you are very welcome to call me **Ivy**.
+
+My research lies at the intersection of **Human–AI Interaction (HAI)** and **AI Evaluation**, with a particular focus on trust and human decision-making. I am especially interested in Large Language Models (LLMs), Agentic AI, and Multimodal AI, aiming to build reliable AI systems that empower people to make better decisions in real-world settings.
+
+Methodologically, my work bridges computational analysis, Natural Language Processing (NLP), qualitative interviews, and interactive system design. I hold an MSc in Social Media and Management from the University of York, UK, and a BEng in Computer Science and Technology.
 
 My current papers examine measurement validity in LLM text annotation, differences in AI trust discussions across online communities, and collaborative information practices among international students.
 
